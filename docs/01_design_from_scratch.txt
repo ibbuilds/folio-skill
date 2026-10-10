@@ -1,32 +1,3 @@
-DESIGN FROM SCRATCH — IMAGE-FIRST AND COMPONENT-FIRST
-Updated: October 8, 2026.
+CURRENT USAGE GUIDE — October 10, 2026
 
-Any single text/visual element, component, family, section or page is a valid
-requested unit. Do not expand a small request into a compulsory whole design.
-
-For a multi-part product, start with a user foundation or KIT-PROPOSED visual
-direction, clearly distinguishing proposal from acceptance. Use relevant
-actually inspected Awwwards / One Page Love reference images to inform open
-aesthetic choices. Don't demand a completed token system.
-
-Within each requested image unit, PHASED_REFINEMENT.md provides the optional
-4-phase lens: fundamental visual concept -> craft/detail -> advanced
-depth/effects only when useful -> user/contextual review. Run corrections
-inside the appropriate phase; ask after every image generation. These phases
-do not replace the component-first progression or require four generations.
-
-Generate images of a first high-leverage COMPONENT or typographic treatment.
-Explore meaningful differences in proportion, typography, geometry, material,
-color roles or framing until the user recognizes the intended style. Keep
-the strongest image. AFTER EVERY ROUND ask what to refine, select, change,
-reuse or stop. No fixed two-refinement-pass ceiling.
-
-Reuse the selected first-component image across siblings. As shared styling
-stabilizes, generate related component IMAGES IN GROUPS and compare their
-visual consistency. The user or Design Kit may keep refining the image-based
-library until the user's chosen quality milestone.
-
-If requested, use accepted components as the visual anchors for the first
-section and subsequent section images, then optionally a whole page. A direct
-full-page image iteration is also valid when requested. The user can stop
-at any milestone. No coded/editable final design or conversion is implied.
+For a new design, identify offering, audience and next action. Research unfamiliar domain requirements. Outline the complete content journey before styling. Inspect supplied references, establish one lead direction and bounded supporting decisions, plan and acquire assets, then build the complete requested scope. Inspect scale, rhythm, content, assets, responsive views and behavior. See DESIGN_PLAYBOOK.md and QA.md. No universal section count, style or reference quota.

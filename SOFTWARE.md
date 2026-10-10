@@ -1,43 +1,13 @@
-# Legacy frontend reference — outside Design Kit's default scope
+# Frontend implementation is the default
 
-This document is retained for separately user-authorized frontend tasks and the explicit legacy installer software pointer. **Design Kit stops at the user's chosen image milestone—text, element, component, visual library, section, or page—and never auto-implements those images.** Read [SKILL.md](SKILL.md) for the current purpose. The implementation advice below applies only after a separate user instruction chooses that work.
+Use the project's existing runtime, architecture, semantic tokens and components. For a greenfield page use the simplest editable frontend that fulfills behavior and delivery needs; do not require a framework or image generation. Inspect repository instructions and user changes before edits.
 
-# Frontend implementation and QA
+Implement the requested composition directly. Build a complete vertical slice early: real fonts and SVG, actual layout, truthful copy, meaningful media, responsive behavior and primary action. Extract components from genuine reuse; do not build a speculative design system before a page.
 
-Use for requested frontend code and behavior. [SKILL.md](SKILL.md) governs scope and review. Work from accepted design or the currently authorized coded candidate; there is no additional approval gate before authoring that candidate. Preserve explicit user checkpoints. Scope ends at the frontend: consume existing APIs, but do not create backend endpoints, databases, migrations or infrastructure. Review-only inspects and reports without edits.
+Use semantic HTML, accessible names, visible keyboard focus and correct link/button behavior. Menus, FAQ, dialogs and forms must function. Exercise open/close, Escape, focus restoration, input validation and error recovery where present. Existing APIs may be consumed within scope; do not create a backend without authorization. A frontend-only form must not pretend it sent anything.
 
-## Work from the target and actual implementation
+Use stable responsive layout rather than screenshot-specific absolute positioning. Maintain the chosen composition's reading order and media role on mobile, not merely stack arbitrary desktop columns. Account for long copy, zoom/reflow and real font loading. Implement motion only for a concrete purpose, inspect it running, and respect prefers-reduced-motion.
 
-Inspect target instructions, relevant stack and canonical tokens/components, affected callers, current changes and required checks. Locate the closest accepted component variant or composed pattern in source, stories/examples and real usage. Import or extend that implementation within the target's architecture; do not reconstruct it from screenshots or documentation when working code is available.
+Run appropriate build/type/lint and browser checks from [QA.md](QA.md). Add tests for meaningful behavior/risk, not assertions that merely restate class names. Prefer existing tooling; [scripts/browser_audit.cjs](scripts/browser_audit.cjs) can supply a baseline audit where Playwright is available. It is not a complete accessibility or visual evaluator.
 
-Preserve protected structure/assets and useful prototype code, hardening behavior for the requested fidelity. Where reuse across products is incompatible, port the scoped pattern deliberately and verify its inherited relationships. Ask only for material missing contracts or reserved decisions; routine implementation follows existing conventions. For open design, the assigned agent still owns the visual decisions rather than requiring a second model or exhaustive specification.
-
-Keep the implementation proportional. A local repair needs reproduction, a scoped fix and relevant verification. A substantial frontend feature uses [PRODUCT_DELIVERY.md](PRODUCT_DELIVERY.md) for outcome, states and evidence. No new framework, architecture document or exhaustive test suite by default.
-
-## Define observable behavior
-
-Identify relevant UI inputs, outputs, state transitions, existing service contracts and important errors. Include loading, empty, populated, invalid, disabled, slow/failed and successful states where needed. Preserve work on failure and provide recovery. Label mocks, illustrative data and untested services; a toast is not evidence of persistence.
-
-For a bug, reproduce its symptom in the actual application or supported host. Separate candidate causes with the smallest useful evidence. If reproduction is unavailable, name the unknown. Repeated speculative patches require a changed hypothesis or targeted instrumentation.
-
-## Implement and inspect in the same assignment
-
-Use the target's existing types, state patterns and API clients. Validate untrusted input at frontend boundaries; do not claim client-side checks provide server authorization. Handle cancellation, stale responses and retries where relevant. Keep secrets out of browser code, records and logs. Preserve project contracts and concurrent human edits.
-
-Use semantic elements, useful labels, keyboard behavior, visible focus and relevant accessibility requirements. Apply [CRAFT.md's responsive criteria](CRAFT.md#responsive-in-every-ui-batch) to affected containers, breakpoint transitions, content/states, asset/font loading and reduced motion. Compare actual results under equivalent content, state, viewport and loaded assets. A necessary departure from a protected visual decision requires the proposed alternative and human acceptance.
-
-For host plugins, inspect the actual host's UI/lifecycle when that integration is in scope. A browser mock does not verify host behavior. Use the existing application/preview path; do not change the runtime or install dependencies without authorization.
-
-## Verify the relevant risks
-
-Choose checks capable of exposing incorrect implementation. Unit tests suit meaningful pure logic; integration checks suit contract boundaries; browser tests suit critical paths. Existing checks/direct inspection can suffice for reversible low-impact changes. Do not add tests that merely restate implementation or weaken valid assertions to pass.
-
-Derive expected results from requirements or trusted fixtures. A setup/import error does not demonstrate the intended regression. Controlled mocks can exercise failure handling; separately report whether the actual authorized service was exercised. Use stable accessible locators and condition-based assertions, not arbitrary sleeps.
-
-Measure suspected performance problems before optimizing. Inspect excessive rendering, oversized assets, font loading and layout instability when affected. Do not introduce an observability platform for a local diagnostic.
-
-## Finish without an unbounded second loop
-
-Verification and repair use the same task budget as the visual assignment. Group checks and corrections; do not reset the allowance at frontend or QA handoff. Required checks still matter. At an explicit limit, report incomplete work and stop rather than hiding defects or claiming readiness. [EXECUTION.md](EXECUTION.md) governs stopping and continuity.
-
-Present the actual frontend, visible contribution, checked states/containers and limits. Preserve the strongest accepted baseline. Passing tests does not certify beauty, complete accessibility, security or live backend compatibility. Keep implemented, verified and human-accepted states separate. Publication follows separate authorization; no automatic backend extension, extra agents or background monitoring.
+Deliver runnable source and actual browser preview. Publication and external writes remain separately authorized. Preserve a usable result and report specific unresolved contracts instead of replacing functionality with fabricated success.

@@ -1,3 +1,5 @@
+> Historical research/supporting material. The current code-first workflow and completion gates are defined in [SKILL.md](../SKILL.md) and [QA.md](../QA.md).
+
 # Evidence behind the quality workflow
 
 Reviewed September 29, 2026. This record explains choices; it is not routine build context or a measured benchmark of this kit.

@@ -1,3 +1,5 @@
+> Historical research/supporting material. The current code-first workflow and completion gates are defined in [SKILL.md](../SKILL.md) and [QA.md](../QA.md).
+
 # Execution decision — 2026-09-25
 
 Historical decision. The October 5 scope supports the user's current agent on OpenAI, Anthropic and Google graphical surfaces under [HOSTS.md](../HOSTS.md). It retains the native-skill approach without imposing Codex or building a separate runtime. Current scope is UI, frontend and QA under [SKILL.md](../SKILL.md).

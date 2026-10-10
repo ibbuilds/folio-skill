@@ -1,33 +1,3 @@
-IMPROVE EXISTING VISUAL DESIGN — ANY SCALE
-Updated: October 8, 2026.
+CURRENT USAGE GUIDE — October 10, 2026
 
-Accept an existing image of text, icon, component, family, section, screen or
-whole design. Keep its protected choices and actual content. Do not demand
-rebuilding the entire library for a local correction or impose sections first.
-
-Choose the active quality problem from PHASED_REFINEMENT.md: Phase 1
-fundamental structure/identity, Phase 2 craft and detail, optional Phase 3
-purposeful depth/effects, Phase 4 user/contextual review. Start directly
-at the weak phase for an existing strong design; if detail corrections
-expose bad foundations, return to Phase 1. Do not require new effects.
-
-Inspect the actual current image, selected earlier exemplars, confirmed or
-provisional foundation and relevant real MCP/user reference imagery.
-Form a material revision: KEEP accepted relationships, REWORK the visible
-weakness, and state the EXPECTED difference. Generate new IMAGE concepts,
-compare at the same scope and preserve stronger earlier versions.
-
-AFTER EVERY IMAGE ROUND OR RETURNED BATCH show the result and ASK whether to
-revise, accept, try a different direction, generate related components, move
-to another unit or stop. Honor unlimited user-led rounds within real budgets.
-
-For library-wide work, choose the strongest accepted component image as the
-style anchor. Refine inconsistent sibling component images, singly or in
-GROUPS when shared styling is stable. The user can refine the library, and
-Design Kit can propose and regenerate visual improvements. Sections inherit
-the approved component styles only when the user asks for them.
-
-Use existing Awwwards / One Page Love MCPs to resolve concrete visual gaps;
-reuse relevant inspected sources instead of researching each component afresh.
-A whole-page image may be revised directly. Stop at the user's own milestone.
-Image concepts are not working components or final editable design.
+Save the strongest existing baseline. Read every correction and annotation; distinguish preserved decisions, revised decisions and unresolved issues. Translate each into a rule at the correct scope; fix related instances together. Later instructions supersede conflicting earlier ones. Correct large structural/asset/scale problems before micro-detail. Compare matching viewport/state captures and inspect affected behavior. See PHASED_REFINEMENT.md and DESIGN_PLAYBOOK.md.

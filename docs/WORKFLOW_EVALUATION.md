@@ -1,3 +1,5 @@
+> Historical research/supporting material. The current code-first workflow and completion gates are defined in [SKILL.md](../SKILL.md) and [QA.md](../QA.md).
+
 # Behavioral regression trials
 
 Maintenance/evaluation guidance, not routine design context or a second workflow. Use SKILL.md as the procedure. Package and protocol tests cannot show that an agent followed it.

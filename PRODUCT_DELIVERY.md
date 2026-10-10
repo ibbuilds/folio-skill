@@ -1,6 +1,6 @@
 # Deliver a complete frontend capability
 
-Use for substantial requested frontend features or integrations. Local changes use [SOFTWARE.md](SOFTWARE.md) directly. Design-only work stays in [SKILL.md](SKILL.md). This route connects outcomes to frontend evidence; it adds no backend, infrastructure or release scope.
+Use for substantial requested frontend features or integrations. Local changes use [SOFTWARE.md](SOFTWARE.md) directly. [SKILL.md](SKILL.md) is the default code-first entrypoint. This route connects outcomes to frontend evidence; it adds no backend, infrastructure or release scope.
 
 ## Establish the outcome and boundaries
 

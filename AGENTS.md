@@ -1,11 +1,10 @@
-# Design Kit repository — maintainer guidance
+# Design Kit maintainer guidance
 
-This repository packages an **image-first visual-iteration skill at any scale**. It does **not** create working designs, UI components, code or a custom runtime.
+This repository packages a reference-grounded frontend design skill. SKILL.md is canonical. Build requested interfaces in editable code; generated images are optional assets or an explicitly requested image-only deliverable.
 
-- [SKILL.md](SKILL.md) is canonical. [PHASED_REFINEMENT.md](PHASED_REFINEMENT.md) adds **within-unit** visual checkpoints: initial concept/foundations, craft details, optional depth/effects, final user/context review. Do not confuse this with or replace the **across-unit** component-first reuse workflow; do not require any particular number of image generations per phase. For broad work, default to foundation -> **first representative component image** -> **image-based component library** -> sections -> optional page. For a text/icon/button/section-only request, respect that smaller scope. Support direct full-page image revision.
-- The user controls foundation approval, image acceptance, iteration count and stopping point. Kit-proposed foundations are clearly provisional. **After every image iteration or returned batch**, show images and ask what the user wants next; never silently advance.
-- First component image establishes style DNA. Use accepted exemplar images to generate related components, then coherent **groups/batches** when style is stable. The user or Design Kit can refine inconsistent visual component images. Reuse those actual images for section exploration.
-- Preserve **Awwwards and One Page Love MCPs**, [REFERENCES.md](REFERENCES.md), [REFERENCE_ROUTER.md](REFERENCE_ROUTER.md), HOSTS/PROVIDERS access guidance and existing installer safeguards. Inspect actual sources; don't impose gratuitous repeated gallery research.
-- Keep SKILL, IMAGE_WORKFLOW, COMPONENT_LIBRARY, FOUNDATION, README, BRIEF, PROMPT, ONBOARDING, EXECUTION, DESIGN_DIRECTION, WORKFLOW and docs usage guides aligned. Historical material is background.
-- External skills are optional experiments. No automatic installs, paid calls, model switches, private uploads, external product writes, implementation, conversion, merge or force-push.
-- Keep authored documentation in English and product-specific material in the target project. Run python -m unittest discover -s tests -v after package changes. Passing tests cannot establish image quality, model obedience or token savings.
+- Preserve working Awwwards/One Page Love connections, REFERENCES.md, reference routing, provider tools and safe installer behavior. Do not import paid-service requirements or install external skills to imitate their workflows.
+- Keep entrypoints, usage guides, agent metadata and installer package aligned. Historical docs are evidence, not execution instructions.
+- Keep the default small: understand the brief, inspect relevant references, establish the content structure, implement, inspect and repair. No mandatory approval waterfall, reference quota or universal visual style. Respect actual user checkpoints and budgets.
+- Preserve unrelated user changes. Keep authored guidance in English and product-specific material in the target project.
+- Run `python -m unittest discover -s tests -v` after package changes. For browser helper changes also run `node --test tests/browser_audit.test.cjs` using existing Playwright/browser dependencies. Test packaging and real failures, not whether prose contains favored phrases.
+- Passing tests cannot establish aesthetic quality, model compliance or token savings. Record those separately through observed design experiments.

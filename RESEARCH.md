@@ -1,3 +1,19 @@
+# Research status
+
+Latest comparison and provenance findings: [October 10 audit](docs/2026-10-10-AUDIT.md).
+
+[SKILL.md](SKILL.md) is the current code-first procedure. Historical research below is background, not an alternate instruction set.
+
+## Official skill-source review — 2026-10-09
+
+Read public source files pinned to these repository revisions (no third-party code installed or executed):
+
+- [Appllama app-design skill](https://github.com/Appllama/appllama-skills/blob/dd5caaec3d5d50ad7fc0324da238119c6b7c3707/skills/appllama-app-design-skill/SKILL.md): study shipping patterns, semantic colors and real simulator implementation/inspection/repair; motion needs live flow evidence. Adapted to browser execution and real interactions. Did not import Expo defaults, mandatory dark mode, screen-count quotas, one-accent rule or iOS-specific navigation laws into web work.
+- [Refero design skill](https://github.com/referodesign/refero_skill/blob/a9b54a3e62a6391f5f5ab7a20e4ddb32fb79a27d/skills/refero-design/SKILL.md): separate style/screen/flow research; one dominant reference lock; bounded secondary details; semantic role discipline; compare implementation with locked reference. Did not import paid MCP dependence, automatic mockup generation/three-option stage or provider priority claims.
+- [Mobbin redesign skill](https://github.com/mobbin/skills/blob/f8e03e653ea3f59dccaab6287bd4f19d923681af/skills/redesign-screen/SKILL.md) and [search](https://github.com/mobbin/skills/blob/f8e03e653ea3f59dccaab6287bd4f19d923681af/skills/search/SKILL.md): preserve product/system/content, tie each move to an observed decision, take a coherent structural direction, apply in the source form, and check actual before/after. Adopted traceability and preservation. Did not import mandatory question menus, fixed three-round repair cap, provider-only evidence requirements or arbitrary five-change limits.
+
+These are inspected methods, not controlled evidence that this skill improves aesthetic outcomes. Their live MCPs were not connected or benchmarked. Original independent guidance was written here; source brand-specific rules are not universal requirements. Paid access/setup is optional and requires authorization.
+
 # Research history
 
 - Historical sources below retain their original dates. UI/UX process sources were independently checked September 30, 2026; the October 5 section records the latest applied revision.

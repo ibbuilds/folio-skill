@@ -1,7 +1,7 @@
 interface:
   display_name: "Design Kit"
-  short_description: "Reference-guided image iteration for UI components"
-  default_prompt: "Use $design-kit for image iteration at my requested scale (text, component, group, section or page). For multi-part work reuse a first component exemplar to build a consistent visual library, then optional sections. Inside each unit refine through visual foundations, craft details, optional purposeful depth and user review; correct each phase through image rounds. Reuse actual accepted images and inspected Awwwards/One Page Love MCP references. After each image round, ask what I want next. Stop at my chosen milestone before actual design or code."
+  short_description: "Reference-grounded code with browser and visual QA"
+  default_prompt: "Use $design-kit to implement the requested UI in working code, preserve exact branding, study references, and verify the live result with browser and visual evaluations."
 policy:
   allow_implicit_invocation: true
 # Preserve existing visual-reference MCP connections; invocation is conditional.

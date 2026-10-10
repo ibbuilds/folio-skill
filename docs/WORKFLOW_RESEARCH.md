@@ -1,3 +1,5 @@
+> Historical research/supporting material. The current code-first workflow and completion gates are defined in [SKILL.md](../SKILL.md) and [QA.md](../QA.md).
+
 # Workflow comparison and validation limits
 
 Reviewed September 29, 2026. Sources below were opened, not merely collected from search results. Publication dates are given only where stated. This comparison informs the kit; it is not default task context or a measured GPT-6.1 Sol benchmark. Mutable documentation and repository `main` can change after this review.

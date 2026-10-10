@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 PACKAGE = (
-    "SKILL.md", "IMAGE_WORKFLOW.md", "PHASED_REFINEMENT.md", "COMPONENT_LIBRARY.md", "FOUNDATION.md", "agents/openai.yaml", "README.md", "BRIEF.md", "TASTE.md",
+    "SKILL.md", "DESIGN_PLAYBOOK.md", "EXPERIMENTS.md", "docs/2026-10-10-AUDIT.md", "EVALS.md", "scripts/browser_audit.cjs", "tests/browser_audit.test.cjs", "IMAGE_WORKFLOW.md", "PHASED_REFINEMENT.md", "COMPONENT_LIBRARY.md", "FOUNDATION.md", "agents/openai.yaml", "README.md", "BRIEF.md", "TASTE.md",
     "GUIDELINES.md", "CRAFT.md", "QA.md", "REFERENCES.md", "WORKFLOW.md", "RESEARCH.md",
     "docs/EXECUTION_DECISION.md", "scripts/install.py", "tests/test_install.py",
     "REFERENCE_ROUTER.md", "EXECUTION.md", "SOFTWARE.md",
@@ -39,12 +39,12 @@ MANIFEST = ".design-kit-manifest.json"
 START = "<!-- design-kit:begin -->"
 END = "<!-- design-kit:end -->"
 POINTER = (
-    START + "\nFor image-first visual exploration, section images, references and review, read and apply\n"
+    START + "\nFor reference-grounded frontend implementation and browser verification, read and apply\n"
     "`.agents/skills/design-kit/SKILL.md`. Preserve this project's own\n"
     "instructions and use its existing brief and accepted implementation.\n" + END + "\n"
 )
 SOFTWARE_RULE = (
-    "For separately user-requested frontend code and QA, read and apply `.agents/skills/design-kit/SOFTWARE.md`.\n"
+    "For detailed frontend implementation and QA guidance, read and apply `.agents/skills/design-kit/SOFTWARE.md`.\n"
     "Preserve accepted design and existing API contracts; backend implementation\n"
     "is outside Design Kit's scope.\n"
 )
@@ -246,8 +246,8 @@ def main():
     parser.add_argument("--host", choices=HOSTS, default="codex", help="Target interface/runtime (three supported platforms)")
     parser.add_argument("--check", action="store_true", help="Report drift without writes (exit 1 if changes needed)")
     routing = parser.add_mutually_exclusive_group()
-    routing.add_argument("--with-software", dest="with_software", action="store_true", help="Legacy opt-in to separate frontend guidance outside image-first Design Kit")
-    routing.add_argument("--design-only", dest="with_software", action="store_false", help="Keep the image-first skill pointer, removing the legacy frontend route")
+    routing.add_argument("--with-software", dest="with_software", action="store_true", help="Compatibility flag: add the detailed frontend guide pointer")
+    routing.add_argument("--design-only", dest="with_software", action="store_false", help="Compatibility flag: retain only the canonical code-first skill pointer")
     parser.set_defaults(with_software=None)
     args = parser.parse_args()
     try:
