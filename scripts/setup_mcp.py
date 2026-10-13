@@ -253,7 +253,7 @@ def configure(target=None, host="codex", providers=PROVIDERS, apply=False, windo
     if current != original:
         raise ValueError("Config changed during setup; rerun the plan")
     if original is not None:
-        backup = path.with_name(path.name + ".design-kit-backup-" + uuid.uuid4().hex)
+        backup = path.with_name(path.name + ".folio-skill-backup-" + uuid.uuid4().hex)
         guarded_path(root, backup.relative_to(root))
         # Preserve originals for manual recovery, without replacing an existing backup.
         with backup.open("xb") as stream:

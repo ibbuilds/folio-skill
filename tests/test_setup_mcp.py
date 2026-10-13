@@ -12,7 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 try:
-    SPEC = importlib.util.spec_from_file_location("design_kit_mcp", ROOT / "scripts/setup_mcp.py")
+    SPEC = importlib.util.spec_from_file_location("folio_skill_mcp", ROOT / "scripts/setup_mcp.py")
     setup = importlib.util.module_from_spec(SPEC)
     SPEC.loader.exec_module(setup)
 finally:
@@ -126,7 +126,7 @@ class SetupTests(unittest.TestCase):
         result = setup.configure(self.target, "claude-code", apply=True)
         self.assertEqual([], result["added"])
         self.assertEqual(before, path.read_bytes())
-        self.assertEqual([], list(self.target.glob("*.design-kit-backup-*")))
+        self.assertEqual([], list(self.target.glob("*.folio-skill-backup-*")))
 
     def test_add_only_selected_provider_preserves_unrelated_configuration(self):
         original = {"theme": "custom", "mcpServers": {"other": {"command": "keep", "env": {"PRIVATE": "do-not-print"}}}}
@@ -210,7 +210,7 @@ class SetupTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 setup.configure(self.target, "claude-code", apply=True)
         self.assertEqual(before, path.read_bytes())
-        backups = list(self.target.glob("*.design-kit-backup-*"))
+        backups = list(self.target.glob("*.folio-skill-backup-*"))
         self.assertEqual(1, len(backups))
         self.assertEqual(before, backups[0].read_bytes())
 

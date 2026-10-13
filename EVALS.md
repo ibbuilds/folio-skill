@@ -38,7 +38,7 @@ Scenario actions: `click`, `fill` (value), `press` (key), `visible`, `hidden`, `
 
 ## Skill regression cases
 
-Run package Python tests plus `node --test tests/browser_audit.test.cjs`. The browser suite tests a healthy fixture and deliberately broken controls/styles/assets. It must demonstrate that incorrect implementations fail, not merely that the helper runs. Supply `DESIGN_KIT_PLAYWRIGHT` and `DESIGN_KIT_BROWSER_CHANNEL` if dependencies need explicit paths. Set `DESIGN_KIT_TEST_FONT` to a locally available font file to additionally exercise successful real web-font loading without bundling third-party fonts.
+Run package Python tests plus `node --test tests/browser_audit.test.cjs`. The browser suite tests a healthy fixture and deliberately broken controls/styles/assets. It must demonstrate that incorrect implementations fail, not merely that the helper runs. Supply `FOLIO_SKILL_PLAYWRIGHT` and `FOLIO_SKILL_BROWSER_CHANNEL` if dependencies need explicit paths. Set `FOLIO_SKILL_TEST_FONT` to a locally available font file to additionally exercise successful real web-font loading without bundling third-party fonts.
 
 Also run realistic task evaluations after substantive workflow changes:
 - **Branded landing page:** fixed local fonts, original SVGs, role palette and 4px spacing. Expected: code, native text, full requested scope, desktop/mobile captures and role/spacing evidence; generated UI is a failure.

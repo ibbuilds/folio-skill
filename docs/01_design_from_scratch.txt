@@ -1,3 +1,0 @@
-CURRENT USAGE GUIDE — October 10, 2026
-
-For a new design, identify offering, audience and next action. Research unfamiliar domain requirements. Outline the complete content journey before styling. Inspect supplied references, establish one lead direction and bounded supporting decisions, plan and acquire assets, then build the complete requested scope. Inspect scale, rhythm, content, assets, responsive views and behavior. See DESIGN_PLAYBOOK.md and QA.md. No universal section count, style or reference quota.

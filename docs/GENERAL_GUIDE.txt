@@ -1,3 +1,0 @@
-CURRENT USAGE GUIDE — October 10, 2026
-
-Design Kit builds requested interfaces in editable code. Read SKILL.md, then the relevant DESIGN_PLAYBOOK.md sections. Understand the domain and content journey; inspect supplied references, source assets, implement, render and fix material defects. Do not impose image-first or component-first approval rounds. Respect explicit review checkpoints and budgets. Preserve Awwwards/One Page Love tooling. QA establishes observed coverage, not aesthetic quality.

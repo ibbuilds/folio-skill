@@ -55,12 +55,12 @@ class PackageContractTests(unittest.TestCase):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         self.assertTrue(skill.startswith("---\n"))
         meta = skill.split("---", 2)[1]
-        self.assertIn("name: design-kit", meta)
+        self.assertIn("name: folio-skill", meta)
         raw = next(l.partition(": ")[2] for l in meta.splitlines() if l.startswith("description: "))
         self.assertTrue(json.loads(raw))
         metadata = (ROOT / "agents/openai.yaml").read_text(encoding="utf-8")
         raw = next(l.partition(": ")[2] for l in metadata.splitlines() if l.startswith("  default_prompt: "))
-        self.assertIn("$design-kit", json.loads(raw))
+        self.assertIn("$folio-skill", json.loads(raw))
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,3 +1,0 @@
-CURRENT USAGE GUIDE — October 10, 2026
-
-Save the strongest existing baseline. Read every correction and annotation; distinguish preserved decisions, revised decisions and unresolved issues. Translate each into a rule at the correct scope; fix related instances together. Later instructions supersede conflicting earlier ones. Correct large structural/asset/scale problems before micro-detail. Compare matching viewport/state captures and inspect affected behavior. See PHASED_REFINEMENT.md and DESIGN_PLAYBOOK.md.

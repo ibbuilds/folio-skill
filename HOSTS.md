@@ -4,11 +4,13 @@ The primary experience is **inside the agent interface**: context, reference pre
 
 | Platform | Primary graphical surface | Native skill / project instructions | Additional surface |
 | --- | --- | --- | --- |
-| OpenAI | Codex desktop app | `.agents/skills/design-kit/SKILL.md`; active `AGENTS.override.md` or `AGENTS.md` | Codex CLI and IDE integration |
-| Anthropic | Claude Desktop **Code** tab | `.claude/skills/design-kit/SKILL.md`; `CLAUDE.md` | Claude Code CLI and IDE integration |
-| Google | Antigravity app / IDE | `.agents/skills/design-kit/SKILL.md`; `GEMINI.md` | Gemini CLI uses the same skill path/record, with a different MCP adapter |
+| OpenAI | Codex desktop app | `.agents/skills/folio-skill/SKILL.md`; active `AGENTS.override.md` or `AGENTS.md` | Codex CLI and IDE integration |
+| Anthropic | Claude Desktop **Code** tab | `.claude/skills/folio-skill/SKILL.md`; `CLAUDE.md` | Claude Code CLI and IDE integration |
+| Google | Antigravity app / IDE | `.agents/skills/folio-skill/SKILL.md`; `GEMINI.md` | Gemini CLI uses the same skill path/record, with a different MCP adapter |
 
 This is a reusable **skill with supporting resources/scripts**. A plugin is host-specific packaging that can bundle skills and MCP definitions; that packaging alone does not improve design. This checkout and installer deliver the skill, not a marketplace plugin automatically installed in all accounts.
+
+For Figma and Penpot, use the same skill through the available canvas bridge/MCP; see [CANVAS.md](CANVAS.md). Skill installation does not install a canvas connection.
 
 ## Activate from the interface
 
@@ -16,18 +18,18 @@ Choose installation scope once: **user** makes the skill available across projec
 
 | Adapter | Global user skill directory |
 | --- | --- |
-| `codex` | `~/.agents/skills/design-kit/` |
-| `claude-code` | `~/.claude/skills/design-kit/` |
-| `gemini-cli` | `~/.agents/skills/design-kit/` (preferred alias) |
-| `antigravity` | `~/.gemini/config/skills/design-kit/` (app/IDE) |
+| `codex` | `~/.agents/skills/folio-skill/` |
+| `claude-code` | `~/.claude/skills/folio-skill/` |
+| `gemini-cli` | `~/.agents/skills/folio-skill/` (preferred alias) |
+| `antigravity` | `~/.gemini/config/skills/folio-skill/` (app/IDE) |
 
 `~` is the selected user's home. OpenAI and Gemini CLI can share one managed global bundle; Antigravity app/IDE uses its own native global location. Antigravity CLI is a different surface and is not this adapter. Avoid duplicate global/project installations unless intentionally maintaining a project override: Codex may list both, whereas other hosts apply their own precedence. Existing unmanaged or customized copies require review rather than overwrite.
 
-Open the actual project in the chosen local graphical surface. Once the skill is installed, explicitly select/invoke Design Kit from that surface's skill picker or ask it to use Design Kit. Codex supports `$design-kit`; Claude Code supports `/design-kit`; Antigravity supports native skill discovery/selection. Confirm it identified the project and current phase rather than assuming invocation proves compliance.
+Open the actual project in the chosen local graphical surface. Once the skill is installed, explicitly select/invoke folio-skill from that surface's skill picker or ask it to use folio-skill. Codex supports `$folio-skill`; Claude Code supports `/folio-skill`; Antigravity supports native skill discovery/selection. Confirm it identified the project and current phase rather than assuming invocation proves compliance.
 
 An initial setup request can be given in the interface:
 
-> Install Design Kit from this checkout into the project we are working on, using this interface's adapter. Preserve existing instructions and work. Configure Awwwards and One Page Love if missing, show any concrete conflicts, and verify actual tool access. Then build the requested interface using Design Kit's current workflow and my explicit review checkpoints.
+> Install folio-skill from this checkout into the project we are working on, using this interface's adapter. Preserve existing instructions and work. Configure Awwwards and One Page Love if missing, show any concrete conflicts, and verify actual tool access. Then build the requested interface using folio-skill's current workflow and my explicit review checkpoints.
 
 For global installation, replace the destination with "globally for my user", and explicitly choose whether MCP configuration should also be global. This does not move project records into the shared skill. If the scope is unresolved, ask one user/project choice before writing; reuse an already explicit choice.
 
@@ -42,7 +44,7 @@ Prefer native structured questions with contextual options and free text; use sh
 - Antigravity loads workspace skills and has graphical MCP management. Its remote field is `serverUrl`; Gemini CLI uses `httpUrl`. Sharing a skill does not make their MCP config formats identical. Gemini's consumer web chat/Gems are not verified native targets for this local skill-plus-MCP workflow.
 - Cloud, SSH or WSL sessions need the kit and provider runtime in that environment. A local file path or stdio executable does not automatically become available remotely.
 
-No host-independent custom question widget, browser bridge or model switch is necessary. Preserve the selected model/settings; capabilities and quality vary even with the same instructions. Report unavailable visual inspection, rendering or native setup honestly and use the scoped fallback.
+Reuse available interface and canvas tools. Preserve the selected model/settings; capabilities and quality vary even with the same instructions. Report unavailable visual inspection, rendering or native setup honestly and use the scoped fallback.
 
 ## Adapter commands for the agent
 

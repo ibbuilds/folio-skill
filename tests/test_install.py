@@ -13,7 +13,7 @@ from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("design_kit_install", ROOT / "scripts/install.py")
+SPEC = importlib.util.spec_from_file_location("folio_skill_install", ROOT / "scripts/install.py")
 installer = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(installer)
 
@@ -32,13 +32,13 @@ class InstallTests(unittest.TestCase):
             path = self.source / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("fixture for " + relative + "\n", encoding="utf-8")
-        self.dest = self.target / ".agents/skills/design-kit"
+        self.dest = self.target / ".agents/skills/folio-skill"
 
     def test_install_copies_complete_bundle_and_adds_pointer(self):
         installer.install(self.source, self.target)
         for relative in installer.PACKAGE:
             self.assertEqual((self.source / relative).read_bytes(), (self.dest / relative).read_bytes())
-        self.assertIn(".agents/skills/design-kit/SKILL.md", (self.target / "AGENTS.md").read_text())
+        self.assertIn(".agents/skills/folio-skill/SKILL.md", (self.target / "AGENTS.md").read_text())
 
     def seed_retired_file(self, edited=False):
         installer.install(self.source, self.target)
@@ -232,7 +232,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(before, {p: p.read_bytes() for p in self.target.rglob("*") if p.is_file()})
 
     def test_project_prose_cannot_silently_enable_software_route(self):
-        text = "Reference only: .agents/skills/design-kit/SOFTWARE.md\n"
+        text = "Reference only: .agents/skills/folio-skill/SOFTWARE.md\n"
         (self.target / "AGENTS.md").write_text(text)
         installer.install(self.source, self.target)
         self.assertEqual(text + installer.POINTER, (self.target / "AGENTS.md").read_text())
@@ -242,7 +242,7 @@ class InstallTests(unittest.TestCase):
         added = {
             "APPROACHES.md", "IMAGE_WORKFLOW.md", "COMPONENT_LIBRARY.md", "FOUNDATION.md",
             "REFERENCE_ROUTER.md", "SOFTWARE.md", "PRODUCT_DELIVERY.md",
-            "scripts/reference_scope.py", "tests/test_reference_scope.py", "PENPOT.md",
+            "scripts/reference_scope.py", "tests/test_reference_scope.py", "CANVAS.md",
             "HOSTS.md", "PROVIDERS.md", "scripts/setup_mcp.py", "tests/test_setup_mcp.py",
         }
         old_package = tuple(path for path in installer.PACKAGE if path not in added)
@@ -323,7 +323,7 @@ class InstallTests(unittest.TestCase):
 
     def test_invalid_manifest_is_rejected(self):
         self.dest.mkdir(parents=True)
-        (self.dest / installer.MANIFEST).write_text(json.dumps({"format": 1, "name": "design-kit", "files": {"../escape": "0" * 64}}))
+        (self.dest / installer.MANIFEST).write_text(json.dumps({"format": 1, "name": "folio-skill", "files": {"../escape": "0" * 64}}))
         with self.assertRaisesRegex(ValueError, "Invalid"):
             installer.install(self.source, self.target)
 
@@ -530,7 +530,7 @@ class SkillContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder).resolve()
             installer.install(ROOT, target, host="claude-code")
-            bundle = target / ".claude/skills/design-kit"
+            bundle = target / ".claude/skills/folio-skill"
             result = subprocess.run([sys.executable, str(bundle / "scripts/setup_mcp.py"), str(target),
                                      "--host", "claude-code"], cwd=target, capture_output=True,
                                     text=True, timeout=15)
@@ -542,7 +542,7 @@ class SkillContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder).resolve()
             installer.install(ROOT, target)
-            bundle = target / ".agents/skills/design-kit"
+            bundle = target / ".agents/skills/folio-skill"
             result = subprocess.run(
                 [sys.executable, str(bundle / "tests/test_reference_scope.py"), "-v"],
                 cwd=target, capture_output=True, text=True, timeout=30)
@@ -554,7 +554,7 @@ class SkillContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder).resolve()
             installer.install(ROOT, target, with_software=True)
-            bundle = target / ".agents/skills/design-kit"
+            bundle = target / ".agents/skills/folio-skill"
             links_checked = 0
             for document in bundle.rglob("*.md"):
                 text = document.read_text(encoding="utf-8")
@@ -571,11 +571,11 @@ class SkillContractTests(unittest.TestCase):
 
     def test_frontmatter_and_native_invocation(self):
         text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-        self.assertTrue(text.startswith("---\nname: design-kit\n"))
+        self.assertTrue(text.startswith("---\nname: folio-skill\n"))
         self.assertIn("description:", text.split("---", 2)[1])
         meta = (ROOT / "agents/openai.yaml").read_text(encoding="utf-8")
         self.assertIn("allow_implicit_invocation: true", meta)
-        self.assertIn("$design-kit", meta)
+        self.assertIn("$folio-skill", meta)
         self.assertIn('value: "onepagelove"', meta)
         self.assertIn('url: "https://api.onepagelove.com/mcp"', meta)
         self.assertIn('value: "awwwards"', meta)

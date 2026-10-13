@@ -2,9 +2,9 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const {run,validate}=require('../scripts/browser_audit.cjs');
 test('reject remote audit and outcome-free scenarios',()=>{assert.throws(()=>validate({url:'https://example.com',outDir:'qa'}),/Remote/);assert.throws(()=>validate({url:'http://localhost',outDir:'qa',scenarios:[{steps:[{action:'click',selector:'button'}]}]}),/outcome/);});
 test('browser detects seeded defects and passes healthy page',{timeout:120000},async()=>{
- const fontPath=process.env.DESIGN_KIT_TEST_FONT;const font=fontPath?await fs.readFile(fontPath):null;
+ const fontPath=process.env.FOLIO_SKILL_TEST_FONT || process.env.DESIGN_KIT_TEST_FONT;const font=fontPath?await fs.readFile(fontPath):null;
  const html=(bad)=>`<!doctype html><html lang="en"><head><title>Audit fixture</title><style>${font?'@font-face{font-family:FixtureFont;src:url(/fixture-font)}':''}body{margin:0;font-family:Arial}main{padding:${bad?13:16}px}button{padding:8px 16px;background:rgb(0,101,182);color:${bad?'rgb(0,102,183)':'white'}}h1{font-family:${font?'FixtureFont':'Arial'}} .wide{width:${bad?1800:100}px}</style></head><body><main><h1>Fixture</h1><div class="wide">Content</div><button onclick="${bad?'':'document.querySelector(\'#result\').hidden=false'}">Open</button><p id="result" hidden>Ready</p>${bad?'<img src="/missing.png" alt="Missing asset">':''}</main></body></html>`;
- const server=http.createServer((req,res)=>{if(req.url==='/fixture-font' && font){res.setHeader('Content-Type','font/ttf');res.end(font);return;}if(req.url==='/missing.png'){res.writeHead(404);res.end();return;}res.setHeader('Content-Type','text/html');res.end(html(req.url.startsWith('/bad')));});await new Promise(r=>server.listen(0,'127.0.0.1',r));const folder=await fs.mkdtemp(path.join(os.tmpdir(),'design-kit-eval-'));
+ const server=http.createServer((req,res)=>{if(req.url==='/fixture-font' && font){res.setHeader('Content-Type','font/ttf');res.end(font);return;}if(req.url==='/missing.png'){res.writeHead(404);res.end();return;}res.setHeader('Content-Type','text/html');res.end(html(req.url.startsWith('/bad')));});await new Promise(r=>server.listen(0,'127.0.0.1',r));const folder=await fs.mkdtemp(path.join(os.tmpdir(),'folio-skill-eval-'));
  try{const base={url:`http://127.0.0.1:${server.address().port}/good`,outDir:path.join(folder,'good'),viewports:[390,1440],requiredFonts:font?['FixtureFont']:[],spacing:{base:4,selectors:['main','button']},contrast:[{selector:'button',minRatio:4.5}],assertions:[{selector:'h1',property:'font-family',includes:font?'FixtureFont':'Arial'},{selector:'button',property:'background-color',equals:'rgb(0, 101, 182)'}],scenarios:[{name:'keyboard',steps:[{action:'press',selector:'body',key:'Tab'},{action:'focused',selector:'button'}]},{name:'open',steps:[{action:'click',selector:'button'},{action:'visible',selector:'#result'}]}]};
  const good=await run(base);assert.equal(good.status,'pass-scoped-checks',JSON.stringify(good.findings));assert.equal(good.captures.length,2);assert.ok(good.unverified.includes('visual/reference fidelity'));await fs.access(path.join(folder,'good','viewport-390.png'));await fs.access(path.join(folder,'good','reduced-motion-390.png'));assert.equal(good.unverified.some(x=>x.includes('axePath absent')),true);
  const bad=await run({...base,url:base.url.replace('/good','/bad'),outDir:path.join(folder,'bad'),requiredFonts:['Missing Brand Font'],assertions:[{selector:'button',property:'background-color',equals:'rgb(255, 0, 0)'},{selector:'.absent',property:'color',includes:'rgb'}]});
@@ -22,7 +22,7 @@ test('delayed text, attribute, focus and URL outcomes settle before evaluation',
  <p id="result">Waiting</p><button id="target">Target</button></body></html>`;
  const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html');res.end(html);});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const outDir=await fs.mkdtemp(path.join(os.tmpdir(),'design-kit-async-'));
+ const outDir=await fs.mkdtemp(path.join(os.tmpdir(),'folio-skill-async-'));
  try {
   const result=await run({url:`http://127.0.0.1:${server.address().port}`,outDir,viewports:[390],scenarios:[{name:'async outcomes',steps:[
    {action:'click',selector:'#start'},{action:'text',selector:'#result',value:'Ready'},
@@ -41,7 +41,7 @@ test('checks layout and assets after interaction and in reduced motion',{timeout
  <div class="motion">Motion</div><div id="panel" hidden style="width:1600px"><img src="/missing.png" alt="Broken state image"></div></body></html>`;
  const server=http.createServer((req,res)=>{if(req.url==='/missing.png'){res.writeHead(404);res.end();return;}res.setHeader('Content-Type','text/html');res.end(html);});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const outDir=await fs.mkdtemp(path.join(os.tmpdir(),'design-kit-states-'));
+ const outDir=await fs.mkdtemp(path.join(os.tmpdir(),'folio-skill-states-'));
  try {
   const result=await run({url:`http://127.0.0.1:${server.address().port}`,outDir,viewports:[390],scenarios:[{name:'open panel',steps:[{action:'click',selector:'#open'},{action:'visible',selector:'#panel'}]}]});
   assert.equal(result.findings.some(f=>f.kind==='overflow' && f.detail.state==='baseline'),false);

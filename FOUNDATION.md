@@ -10,4 +10,4 @@ Record source, role, implementation owner and verification for each binding choi
 - **Geometry/media:** define purposeful radii, borders, crops and state treatment. Keep reference imagery's compositional role with appropriate assets. Placeholders may unblock layout but cannot satisfy final art direction.
 - **Copy:** distinguish verified facts, historical facts, illustrative data and unknown current details. Preserve useful meaning and avoid fabricated proof or unsupported service claims.
 
-Use existing project tokens. New tokens should express roles, not arbitrary per-component hex values. Do not universalize one project's palette, fonts or spacing rule into all Design Kit projects.
+Use existing project tokens. New tokens should express roles, not arbitrary per-component hex values. Do not universalize one project's palette, fonts or spacing rule into all folio-skill projects.

@@ -4,7 +4,7 @@
 
 Reviewed September 29, 2026. This record explains choices; it is not routine build context or a measured benchmark of this kit.
 
-October 5 scope update: this is historical model-specific evidence. The active kit preserves the selected model/settings across its three supported platforms; see [EXECUTION.md](../EXECUTION.md), [HOSTS.md](../HOSTS.md) and [PROVIDERS.md](../PROVIDERS.md) for current guidance. Earlier engineering/release discussion does not authorize backend work.
+October 5 scope update: this is historical model-specific evidence. The active kit preserves the selected model/settings across its three supported platforms; see [EXECUTION.md](../SKILL.md), [HOSTS.md](../HOSTS.md) and [PROVIDERS.md](../PROVIDERS.md) for current guidance. Earlier engineering/release discussion does not authorize backend work.
 
 ## Official model guidance checked September 29
 
@@ -71,7 +71,7 @@ Direct public-source comparison on October 5:
 | [Radix's scale documentation](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) | Color steps have distinct surface, border, text and interaction roles, with caveats for actual pairings. | Role/state mapping and verification in context; neither mandatory Radix adoption nor a fixed palette count. |
 | [Official Codex skill documentation](https://developers.openai.com/codex/build-skills) | Selection exposes metadata before the invoked instructions, supports conditional resources and documents same-name skill coexistence. | Keep one procedure and a strong conditional pointer. File/package validation is separate from observed model compliance; no activation or aesthetic guarantee is inferred. |
 
-Source files were read through the GitHub connector; official Codex and Radix pages and Ras Mic's author site were opened in the browser. The named public procedures were not installed or run. File lengths alone do not explain compliance: several comparator skills are longer than this entrypoint. No controlled model trial establishes that any of them outperforms Design Kit.
+Source files were read through the GitHub connector; official Codex and Radix pages and Ras Mic's author site were opened in the browser. The named public procedures were not installed or run. File lengths alone do not explain compliance: several comparator skills are longer than this entrypoint. No controlled model trial establishes that any of them outperforms folio-skill.
 
 The repair removes the hierarchy-first default for UI-craft complaints, adds an explicitly loaded conditional craft resource, binds requirements to actual roles/families/owners/results, and matches both task/pattern and aesthetic during retrieval. Component libraries with incompatible aesthetics may provide explicitly bounded mechanics, but do not count as visual matches or close visual coverage. The curated catalog is preserved. User-specific grid sizes, forbidden motifs, fonts and marks remain target requirements, not universal kit rules.
 
@@ -87,7 +87,7 @@ Further owner clarification makes responsive design/inspection mandatory in ever
 - [Inspo's MCP documentation](https://github.com/Nutlope/inspo/blob/main/apps/mcp/README.md) places guidance in server instructions and recommendation output alongside screenshots and extracted design context. This is evidence delivery, not proof that a standalone skill or its examples outperform alternatives. It remains outside the selected provider setup.
 - [Impeccable's skill](https://github.com/pbakaus/impeccable/blob/main/skill/SKILL.src.md) separates actual visual authority from filenames and loads project context selectively. Its [live mode](https://github.com/pbakaus/impeccable/blob/main/skill/reference/live.md) explicitly records observed identity before variation. Its custom runtime/hooks and universal aesthetic rules are not added.
 
-These public procedures were inspected, not installed or benchmarked. The useful shared mechanism is evidence tied to a scoped decision, with an actual rendered comparison. None establishes a numerical improvement probability for Design Kit.
+These public procedures were inspected, not installed or benchmarked. The useful shared mechanism is evidence tied to a scoped decision, with an actual rendered comparison. None establishes a numerical improvement probability for folio-skill.
 
 ### Headway video
 

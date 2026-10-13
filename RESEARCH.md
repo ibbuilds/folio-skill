@@ -2,13 +2,13 @@
 
 Optional audit context. [SKILL.md](SKILL.md) is the execution policy. Public HEADs were rechecked against local source checkouts; no third-party skill was installed or executed.
 
-| Source revision | Useful mechanism | Boundary in Design Kit |
+| Source revision | Useful mechanism | Boundary in folio-skill |
 | --- | --- | --- |
 | [Appllama](https://github.com/Appllama/appllama-skills/tree/dd5caaec3d5d50ad7fc0324da238119c6b7c3707) | Diagnose before retrieval, research a named question, maintain a coherent asset language, inspect actual states and full motion. | Adapt to the target platform. No fixed screenshot quotas, Expo/iOS prescriptions, revenue-based quality inference, generated UI icons or unlimited perfection loop. |
 | [Mobbin](https://github.com/mobbin/skills/tree/f8e03e653ea3f59dccaab6287bd4f19d923681af) | Preserve the source and requested boundary; separate screen/section/flow searches; map each move to inspected evidence; compare readable before/after. | Preserve delegated creative scope. No compulsory menus, paid-provider dependency, fixed change/repair caps or assumption that structure-only redesign is always intended. |
 | [Refero](https://github.com/referodesign/refero_skill/tree/a9b54a3e62a6391f5f5ab7a20e4ddb32fb79a27d) | One lead direction with bounded support, role-based craft, asset slots and real rendered QA; conditional supporting resources. | No default three-proposal selection stop, mandatory mockup pipeline, universal aesthetic bans or paid setup. |
 
-The shared mechanism is scoped evidence that changes a decision, followed by implementation and comparison. Design Kit retains that mechanism, available free sources, domain/content planning and autonomous asset sourcing. Public skill text, board templates and Refero's release checker do not expose the hosted MCP retrieval implementations or prove aesthetic superiority.
+The shared mechanism is scoped evidence that changes a decision, followed by implementation and comparison. folio-skill retains that mechanism, available free sources, domain/content planning and autonomous asset sourcing. Public skill text, board templates and Refero's release checker do not expose the hosted MCP retrieval implementations or prove aesthetic superiority.
 
 Our reported successful runs support testing a short clear brief, rich relevant references, delegated choices and consequential corrections. They do not isolate prompt length, skill usage or model behavior as the cause. Record matched future runs with [EXPERIMENTS.md](EXPERIMENTS.md) before claiming first-pass uplift or lower usage. Package word counts measure guidance size, not tokens or end-to-end cost.
 

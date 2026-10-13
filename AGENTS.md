@@ -1,6 +1,6 @@
-# Design Kit maintainer guidance
+# folio-skill maintainer guidance
 
-This repository packages a reference-grounded frontend design skill. SKILL.md is canonical. Build requested interfaces in editable code; generated images are optional assets or an explicitly requested image-only deliverable.
+This repository packages a reference-grounded UI design skill. SKILL.md is canonical. Use editable code or native Figma/Penpot objects according to the request; generated images are optional assets or an explicitly requested image-only deliverable.
 
 - Preserve working Awwwards/One Page Love connections, REFERENCES.md, reference routing, provider tools and safe installer behavior. Do not import paid-service requirements or install external skills to imitate their workflows.
 - Keep entrypoints, usage guides, agent metadata and installer package aligned. Historical docs are evidence, not execution instructions.

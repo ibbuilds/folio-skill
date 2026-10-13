@@ -55,7 +55,7 @@ class Adapter:
                 self.client.protocol = version if version in SUPPORTED_PROTOCOLS else SUPPORTED_PROTOCOLS[-1]
                 result = self.client.call(method, {
                     "protocolVersion": self.client.protocol, "capabilities": {},
-                    "clientInfo": params.get("clientInfo", {"name": "design-kit-codex-compat", "version": "1.0"})})
+                    "clientInfo": params.get("clientInfo", {"name": "folio-skill-codex-compat", "version": "1.0"})})
                 if result.get("protocolVersion") not in SUPPORTED_PROTOCOLS:
                     raise DiagnosticError("Unsupported provider protocol; use the direct connection")
                 self.client.protocol = result["protocolVersion"]

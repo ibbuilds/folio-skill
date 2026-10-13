@@ -25,9 +25,9 @@ async function waitForOutcome(check, message, timeout=3000) {
 }
 async function run(c) {
   validate(c);
-  const {chromium} = require(c.playwrightModule || process.env.DESIGN_KIT_PLAYWRIGHT || 'playwright');
+  const {chromium} = require(c.playwrightModule || process.env.FOLIO_SKILL_PLAYWRIGHT || process.env.DESIGN_KIT_PLAYWRIGHT || 'playwright');
   const out = path.resolve(c.outDir); await fs.mkdir(out,{recursive:true});
-  const browser = await chromium.launch({headless:true,channel:c.channel || process.env.DESIGN_KIT_BROWSER_CHANNEL || undefined});
+  const browser = await chromium.launch({headless:true,channel:c.channel || process.env.FOLIO_SKILL_BROWSER_CHANNEL || process.env.DESIGN_KIT_BROWSER_CHANNEL || undefined});
   const report = {url:c.url,generatedAt:new Date().toISOString(),status:'unverified',findings:[],captures:[],stateCaptures:[],coverage:{viewports:c.viewports || [1440,1024,768,390,320],assertions:c.assertions || [],spacing:c.spacing || null,contrast:c.contrast || [],scenarios:(c.scenarios || []).map(s=>s.name)},unverified:['visual/reference fidelity','full accessibility including keyboard and screen reader','source-wide spacing/token compliance','actual glyph fallback','performance budgets and live backend persistence']};
   if(!c.axePath) report.unverified.push('automated axe accessibility audit (axePath absent)');
   if(!c.requiredFonts?.length) report.unverified.push('exact custom font loading (not configured)');

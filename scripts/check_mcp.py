@@ -125,7 +125,7 @@ def diagnose(client, search=None):
               "endpoint_initialized": False, "tools_discovered": [], "search_executed": False}
     try:
         result = client.call("initialize", {"protocolVersion": PROTOCOL, "capabilities": {},
-                             "clientInfo": {"name": "design-kit-diagnostic", "version": "1.0"}})
+                             "clientInfo": {"name": "folio-skill-diagnostic", "version": "1.0"}})
         if result.get("protocolVersion") not in SUPPORTED_PROTOCOLS or not isinstance(result.get("serverInfo"), dict):
             raise DiagnosticError("Incomplete initialization response")
         client.protocol = result["protocolVersion"]

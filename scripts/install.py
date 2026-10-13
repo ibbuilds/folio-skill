@@ -32,13 +32,14 @@ PACKAGE = (
     'RESEARCH.md',
     'scripts/install.py',
     'tests/test_install.py',
+    'tests/test_rename.py',
     'tests/test_artifact_contract.py',
     'REFERENCE_ROUTER.md',
     'SOFTWARE.md',
     'PRODUCT_DELIVERY.md',
     'scripts/reference_scope.py',
     'tests/test_reference_scope.py',
-    'PENPOT.md',
+    'CANVAS.md',
     'PROVIDERS.md',
     'HOSTS.md',
     'scripts/setup_mcp.py',
@@ -51,6 +52,7 @@ PACKAGE = (
 # Explicit migrations only: remove unchanged managed copies, never arbitrary paths.
 RETIRED = (
     'ICON_SOURCES.md',
+    'PENPOT.md',
     'docs/2026-10-10-AUDIT.md',
     'docs/EXECUTION_DECISION.md',
     'docs/QUALITY_EVIDENCE.md',
@@ -68,29 +70,31 @@ RETIRED = (
     'PROMPT.md',
 )
 HOSTS = {
-    "codex": (".agents/skills/design-kit", "AGENTS.md"),
-    "claude-code": (".claude/skills/design-kit", "CLAUDE.md"),
-    "gemini-cli": (".agents/skills/design-kit", "GEMINI.md"),
-    "antigravity": (".agents/skills/design-kit", "GEMINI.md"),
+    "codex": (".agents/skills/folio-skill", "AGENTS.md"),
+    "claude-code": (".claude/skills/folio-skill", "CLAUDE.md"),
+    "gemini-cli": (".agents/skills/folio-skill", "GEMINI.md"),
+    "antigravity": (".agents/skills/folio-skill", "GEMINI.md"),
 }
 USER_HOSTS = {
-    "codex": ".agents/skills/design-kit",
-    "claude-code": ".claude/skills/design-kit",
-    "gemini-cli": ".agents/skills/design-kit",
-    "antigravity": ".gemini/config/skills/design-kit",
+    "codex": ".agents/skills/folio-skill",
+    "claude-code": ".claude/skills/folio-skill",
+    "gemini-cli": ".agents/skills/folio-skill",
+    "antigravity": ".gemini/config/skills/folio-skill",
 }
-MANIFEST = ".design-kit-manifest.json"
-START = "<!-- design-kit:begin -->"
-END = "<!-- design-kit:end -->"
+MANIFEST = ".folio-skill-manifest.json"
+LEGACY_NAME = "design-kit"
+LEGACY_MANIFEST = ".design-kit-manifest.json"
+START = "<!-- folio-skill:begin -->"
+END = "<!-- folio-skill:end -->"
 POINTER = (
-    START + "\nFor reference-grounded frontend implementation and browser verification, read and apply\n"
-    "`.agents/skills/design-kit/SKILL.md`. Preserve this project's own\n"
+    START + "\nFor reference-grounded UI design, implementation and verification, read and apply\n"
+    "`.agents/skills/folio-skill/SKILL.md`. Preserve this project's own\n"
     "instructions and use its existing brief and accepted implementation.\n" + END + "\n"
 )
 SOFTWARE_RULE = (
-    "For detailed frontend implementation and QA guidance, read and apply `.agents/skills/design-kit/SOFTWARE.md`.\n"
+    "For detailed frontend implementation and QA guidance, read and apply `.agents/skills/folio-skill/SOFTWARE.md`.\n"
     "Preserve accepted design and existing API contracts; backend implementation\n"
-    "is outside Design Kit's scope.\n"
+    "is outside folio-skill's scope.\n"
 )
 LEGACY = (
     "For frontend design, implementation or review, read `.design-kit/AGENTS.md`\n"
@@ -122,30 +126,31 @@ def guarded_path(root, relative):
     return path
 
 
-def pointer_text(text, with_software=None, bundle=".agents/skills/design-kit"):
+def pointer_text(text, with_software=None, bundle=".agents/skills/folio-skill"):
     """Replace only our block or the exact documented legacy pointer."""
+    text = text.replace("<!-- design-kit:begin -->", START).replace("<!-- design-kit:end -->", END)
     if text.count(START) != text.count(END) or text.count(START) > 1:
-        raise ValueError("Malformed or duplicate Design Kit markers in instruction file")
+        raise ValueError("Malformed or duplicate folio-skill markers in instruction file")
     if START in text:
         start, end = text.index(START), text.index(END)
         if end < start:
-            raise ValueError("Reversed Design Kit markers in instruction file")
+            raise ValueError("Reversed folio-skill markers in instruction file")
         end += len(END)
         # Older manifests derive the choice only from our marked block,
         # never from arbitrary project prose.
         if with_software is None:
-            with_software = "design-kit/SOFTWARE.md" in text[start:end]
+            with_software = any(name + "/SOFTWARE.md" in text[start:end] for name in ("folio-skill", LEGACY_NAME))
         if text[end:end + 2] == "\r\n":
             end += 2
         elif text[end:end + 1] == "\n":
             end += 1
         pointer = POINTER.replace(END, SOFTWARE_RULE + END) if with_software else POINTER
-        pointer = pointer.replace(".agents/skills/design-kit", bundle)
+        pointer = pointer.replace(".agents/skills/folio-skill", bundle)
         return text[:start] + pointer + text[end:]
     text = text.replace(LEGACY, "").replace(LEGACY.replace("\n", "\r\n"), "")
     separator = "" if not text or text.endswith("\n") else "\n"
     pointer = POINTER.replace(END, SOFTWARE_RULE + END) if with_software else POINTER
-    pointer = pointer.replace(".agents/skills/design-kit", bundle)
+    pointer = pointer.replace(".agents/skills/folio-skill", bundle)
     return text + separator + pointer
 
 
@@ -180,6 +185,20 @@ def installation_root(target, scope="project", user_home=None):
     return root
 
 
+def read_manifest(path, name):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or data.get("format") != 1 or data.get("name") != name:
+        raise ValueError("Unrecognized installation manifest")
+    files = data.get("files")
+    if not isinstance(files, dict) or not set(files).issubset(set(PACKAGE) | set(RETIRED)):
+        raise ValueError("Invalid managed-file list")
+    if not all(isinstance(v, str) and len(v) == 64 for v in files.values()):
+        raise ValueError("Invalid managed-file hashes")
+    if data.get("software") is not None and not isinstance(data["software"], bool):
+        raise ValueError("Invalid software routing state")
+    return data
+
+
 def installation_plan(source, target=None, with_software=None, host="codex", scope="project", user_home=None):
     source = Path(source).resolve()
     target = installation_root(target, scope, user_home)
@@ -194,22 +213,35 @@ def installation_plan(source, target=None, with_software=None, host="codex", sco
     bundle = Path(USER_HOSTS[host] if scope == "user" else HOSTS[host][0])
     manifest_path = guarded_path(target, bundle / MANIFEST)
     destination = target / bundle
+    legacy_bundle = Path(bundle.as_posix().replace("/folio-skill", "/" + LEGACY_NAME))
+    legacy_manifest = guarded_path(target, legacy_bundle / LEGACY_MANIFEST)
+    legacy_skill = guarded_path(target, legacy_bundle / "SKILL.md")
+    migration = []
     previous = {}
     previous_software = None
     if manifest_path.exists():
-        data = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if not isinstance(data, dict) or data.get("format") != 1 or data.get("name") != "design-kit":
-            raise ValueError("Unrecognized installation manifest")
-        previous = data.get("files")
-        if not isinstance(previous, dict) or not set(previous).issubset(set(PACKAGE) | set(RETIRED)):
-            raise ValueError("Invalid managed-file list")
-        if not all(isinstance(v, str) and len(v) == 64 for v in previous.values()):
-            raise ValueError("Invalid managed-file hashes")
+        data = read_manifest(manifest_path, "folio-skill")
+        previous = data["files"]
         previous_software = data.get("software")
-        if previous_software is not None and not isinstance(previous_software, bool):
-            raise ValueError("Invalid software routing state")
     elif destination.exists() and any(destination.iterdir()):
         raise ValueError("Existing skill is not managed by this installer; review it first")
+
+    if legacy_manifest.exists() or legacy_skill.exists():
+        if destination.exists() and any(destination.iterdir()):
+            raise ValueError("Both old and new skills exist; reconcile them before migration")
+        if not legacy_manifest.exists():
+            raise ValueError("Legacy skill is not managed by this installer; review it first")
+        data = read_manifest(legacy_manifest, LEGACY_NAME)
+        if legacy_skill.exists() and "SKILL.md" not in data["files"]:
+            raise ValueError("Unmanaged legacy entrypoint; refusing removal: " + str(legacy_skill))
+        previous_software = data.get("software")
+        for relative, recorded in data["files"].items():
+            old_path = guarded_path(target, legacy_bundle / relative)
+            if old_path.exists():
+                if digest(old_path.read_bytes()) != recorded:
+                    raise ValueError("Locally edited legacy file; refusing removal: " + str(old_path))
+                migration.append((old_path, None))
+        migration.append((legacy_manifest, None))
 
     planned, hashes = [], {}
     for relative in RETIRED:
@@ -240,21 +272,23 @@ def installation_plan(source, target=None, with_software=None, host="codex", sco
     # block. Older manifests derive their initial choice from the active block.
     routing = previous_software if with_software is None else with_software
     new = pointer_text(text, routing, bundle.as_posix()).encode("utf-8") if agents is not None else b""
-    software_rule = SOFTWARE_RULE.replace(".agents/skills/design-kit", bundle.as_posix()).encode("utf-8")
-    data = {"format": 1, "name": "design-kit", "files": hashes,
+    software_rule = SOFTWARE_RULE.replace(".agents/skills/folio-skill", bundle.as_posix()).encode("utf-8")
+    data = {"format": 1, "name": "folio-skill", "files": hashes,
             "software": software_rule in new if agents is not None else bool(routing)}
     payload = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
     if not manifest_path.exists() or manifest_path.read_bytes() != payload:
         planned.append((manifest_path, payload))
     if agents is not None and old != new:
         planned.append((agents, new))
-    return planned
+    # Retire the old managed entrypoint only after the replacement is written.
+    # Unmanaged notes remain untouched; edited managed files block all changes.
+    return planned + migration
 
 
 def atomic_write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else None
-    fd, name = tempfile.mkstemp(prefix=".design-kit-", dir=str(path.parent))
+    fd, name = tempfile.mkstemp(prefix=".folio-skill-", dir=str(path.parent))
     try:
         with os.fdopen(fd, "wb") as stream:
             stream.write(content)
