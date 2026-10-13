@@ -9,19 +9,63 @@ from pathlib import Path
 import sys
 import tempfile
 
+# Runtime resources only; maintainer history stays in the checkout.
 PACKAGE = (
-    "SKILL.md", "DESIGN_PLAYBOOK.md", "EXPERIMENTS.md", "docs/2026-10-10-AUDIT.md", "EVALS.md", "scripts/browser_audit.cjs", "tests/browser_audit.test.cjs", "IMAGE_WORKFLOW.md", "PHASED_REFINEMENT.md", "COMPONENT_LIBRARY.md", "FOUNDATION.md", "agents/openai.yaml", "README.md", "BRIEF.md", "TASTE.md",
-    "GUIDELINES.md", "CRAFT.md", "QA.md", "REFERENCES.md", "WORKFLOW.md", "RESEARCH.md",
-    "docs/EXECUTION_DECISION.md", "scripts/install.py", "tests/test_install.py",
-    "REFERENCE_ROUTER.md", "EXECUTION.md", "SOFTWARE.md",
-    "DESIGN_DIRECTION.md", "docs/QUALITY_EVIDENCE.md",
-    "PRODUCT_DELIVERY.md", "docs/WORKFLOW_RESEARCH.md",
-    "scripts/reference_scope.py", "tests/test_reference_scope.py", "ONBOARDING.md", "PENPOT.md",
-    "PROVIDERS.md", "HOSTS.md", "PROMPT.md", "scripts/setup_mcp.py", "tests/test_setup_mcp.py",
-    "docs/GENERAL_GUIDE.txt", "docs/01_design_from_scratch.txt",
-    "docs/02_improve_existing_design.txt", "docs/03_frontend_engineering.txt",
-    "scripts/check_mcp.py", "tests/test_check_mcp.py", "docs/WORKFLOW_EVALUATION.md",
-    "scripts/onepagelove_compat.py", "tests/test_onepagelove_compat.py",
+    'SKILL.md',
+    'DESIGN_PLAYBOOK.md',
+    'APPROACHES.md',
+    'EXPERIMENTS.md',
+    'EVALS.md',
+    'scripts/browser_audit.cjs',
+    'tests/browser_audit.test.cjs',
+    'IMAGE_WORKFLOW.md',
+    'COMPONENT_LIBRARY.md',
+    'FOUNDATION.md',
+    'agents/openai.yaml',
+    'README.md',
+    'BRIEF.md',
+    'TASTE.md',
+    'GUIDELINES.md',
+    'CRAFT.md',
+    'QA.md',
+    'REFERENCES.md',
+    'RESEARCH.md',
+    'scripts/install.py',
+    'tests/test_install.py',
+    'tests/test_artifact_contract.py',
+    'REFERENCE_ROUTER.md',
+    'SOFTWARE.md',
+    'PRODUCT_DELIVERY.md',
+    'scripts/reference_scope.py',
+    'tests/test_reference_scope.py',
+    'PENPOT.md',
+    'PROVIDERS.md',
+    'HOSTS.md',
+    'scripts/setup_mcp.py',
+    'tests/test_setup_mcp.py',
+    'scripts/check_mcp.py',
+    'tests/test_check_mcp.py',
+    'scripts/onepagelove_compat.py',
+    'tests/test_onepagelove_compat.py',
+)
+# Explicit migrations only: remove unchanged managed copies, never arbitrary paths.
+RETIRED = (
+    'ICON_SOURCES.md',
+    'docs/2026-10-10-AUDIT.md',
+    'docs/EXECUTION_DECISION.md',
+    'docs/QUALITY_EVIDENCE.md',
+    'docs/WORKFLOW_RESEARCH.md',
+    'docs/WORKFLOW_EVALUATION.md',
+    'docs/GENERAL_GUIDE.txt',
+    'docs/01_design_from_scratch.txt',
+    'docs/02_improve_existing_design.txt',
+    'docs/03_frontend_engineering.txt',
+    'WORKFLOW.md',
+    'PHASED_REFINEMENT.md',
+    'ONBOARDING.md',
+    'EXECUTION.md',
+    'DESIGN_DIRECTION.md',
+    'PROMPT.md',
 )
 HOSTS = {
     "codex": (".agents/skills/design-kit", "AGENTS.md"),
@@ -157,7 +201,7 @@ def installation_plan(source, target=None, with_software=None, host="codex", sco
         if not isinstance(data, dict) or data.get("format") != 1 or data.get("name") != "design-kit":
             raise ValueError("Unrecognized installation manifest")
         previous = data.get("files")
-        if not isinstance(previous, dict) or not set(previous).issubset(PACKAGE):
+        if not isinstance(previous, dict) or not set(previous).issubset(set(PACKAGE) | set(RETIRED)):
             raise ValueError("Invalid managed-file list")
         if not all(isinstance(v, str) and len(v) == 64 for v in previous.values()):
             raise ValueError("Invalid managed-file hashes")
@@ -168,6 +212,12 @@ def installation_plan(source, target=None, with_software=None, host="codex", sco
         raise ValueError("Existing skill is not managed by this installer; review it first")
 
     planned, hashes = [], {}
+    for relative in RETIRED:
+        output = guarded_path(target, bundle / relative)
+        if output.exists():
+            if digest(output.read_bytes()) != previous.get(relative):
+                raise ValueError("Locally edited/unmanaged retired file; refusing removal: " + str(output))
+            planned.append((output, None))
     for relative in PACKAGE:
         incoming = guarded_path(source, relative)
         if not incoming.is_file():
@@ -225,7 +275,10 @@ def install(source, target=None, check=False, with_software=None, host="codex", 
     completed = []
     try:
         for (path, payload), (_, original) in zip(planned, originals):
-            atomic_write(path, payload)
+            if payload is None:
+                path.unlink()
+            else:
+                atomic_write(path, payload)
             completed.append((path, original))
     except OSError:
         # Best-effort rollback for ordinary write errors; not a crash transaction.
@@ -259,7 +312,7 @@ def main():
     print(("CHECK: " if args.check else "INSTALL: ") + str(len(planned)) + " file(s) " + ("need changes" if args.check else "changed"))
     print("Scope: " + args.scope + "; host: " + args.host + "; root: " + str(root))
     for path, _ in planned:
-        print(path.relative_to(root))
+        print(("REMOVE: " if _ is None else "WRITE: ") + str(path.relative_to(root)))
     if args.scope == "user":
         print("Global skill available for relevant tasks; project records and global instruction files were not changed.")
     print("No model calls, dependency installation, or network requests performed.")

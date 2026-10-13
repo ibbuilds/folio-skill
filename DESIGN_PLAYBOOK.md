@@ -1,6 +1,6 @@
 # From an open brief to a convincing first pass
 
-Use this for a new page or a material redesign. For a small correction, use only the relevant section. Work in compact notes; do not turn this into a long questionnaire, a prescribed aesthetic or a document-production phase.
+Use this for domain/content planning in a new page or material redesign. [APPROACHES.md](APPROACHES.md) supplies presentation exploration for creation and elevation. A scoped elevation can reuse adequate domain/content decisions; a small correction uses only the relevant section. Work in compact notes; do not turn this into a long questionnaire, a prescribed aesthetic or a document-production phase.
 
 ## Understand the business and create the structure
 
@@ -18,17 +18,17 @@ Choose a lead direction for composition, scale and rhythm, with bounded supporti
 
 ## Establish scale and rhythm at real viewing size
 
-Design the whole composition, not an attractive hero followed by default blocks. Inspect the full sequence and readable viewport crops. Establish deliberate content width, type hierarchy, visual weight and breathing room both within and between sections. Keep content gutters coherent even when backgrounds span the viewport. Size CTAs to their importance and label; avoid tiny controls under oversized titles.
+Design the whole composition, not an attractive hero followed by default blocks. Inspect the full sequence and readable viewport crops. Establish deliberate content width, type hierarchy, visual weight and breathing room both within and between sections. Keep readable text anchors coherent; deliberate oversized media and exploration tracks may cross the central gutters within locally contained layouts. Size CTAs to their importance and label; avoid tiny controls under oversized titles.
 
-Use density intentionally. Generous whitespace should clarify groups and pacing, not leave unexplained holes. A wide, spacious marketing reference should not become a compressed dashboard. An operational interface should not inherit marketing-page emptiness. Fix underlying proportions before adding shadows or motion.
+Use density intentionally. Generous whitespace should clarify groups and pacing, not leave unexplained holes. A wide, spacious marketing reference should not become a compressed dashboard. An operational interface should not inherit marketing-page emptiness. Resolve proportions and the presentation mechanism together when behavior shapes the concept; use finishing effects to support that composition.
 
-Vary composition where the story benefits: a product demonstration, editorial block, process, comparison or resource collection need not share the same card grid or left-text/right-image template. Maintain a common visual language across that variation. Rounded section layers, oversized wordmarks, dark interludes, carousels and asymmetry are available choices, not requirements. If a chosen treatment is relational (overlap, shared curve, aligned rail), implement that relationship consistently rather than approximating it with isolated decoration.
+Vary composition where the story benefits: a product demonstration, editorial block, process, comparison or resource collection need not share the same card grid or left-text/right-image template. Maintain a common visual language across that variation. For consequential open choices, use the comparison process in [APPROACHES.md](APPROACHES.md) rather than selecting the first familiar pattern. Rounded section layers, oversized wordmarks, dark interludes, carousels and asymmetry are available choices, not requirements. If a chosen treatment is relational (overlap, shared curve, aligned rail), implement that relationship consistently rather than approximating it with isolated decoration.
 
 ## Own the assets and their integration
 
 Decide each asset's semantic purpose, placement, aspect ratio, focal point, background/transparency and resolution before acquiring it. Reuse appropriate originals; find licensed assets from available sources or generate illustrations/photography with available authorized tools. Create a transparent cutout when that serves the composition without waiting for the user to request background removal. Preserve originals and inspect derivatives at their actual crop and background.
 
-- Use one coherent free icon family for interface icons; keep stroke, optical size and baseline consistent. Official brand marks may come from a separate authoritative source and retain their own geometry. Do not improvise recognizable logos or mix arbitrary icon styles.
+- Follow [icon sourcing in REFERENCES.md](REFERENCES.md#icon-sourcing-workflow) to source actual library assets rather than drawing or generating substitute icons. Use one coherent free icon family for interface icons; keep stroke, optical size and baseline consistent. Official brand marks may come from a separate authoritative source and retain their own geometry. Do not improvise recognizable logos or mix arbitrary icon styles.
 - Keep generated imagery coherent in lighting, palette, material, perspective and level of detail. For people, match the real context and intended emotion; inspect faces, hands, props and framing. Don't substitute a toy-like diagram for a photographic brief or random attractive imagery for product meaning.
 - Product illustrations need credible hierarchy, labels, states and alignment. Build text and controls natively so they remain sharp, responsive and editable. A generic web of cards is not a demonstration of the product.
 - Treat symbol, wordmark and lockup as a family. Inspect header/footer sizes, clearspace and optical balance; preserve the identity the user already likes when refining its execution.

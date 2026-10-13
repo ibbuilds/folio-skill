@@ -1,6 +1,6 @@
 # Evaluation protocol and executable checks
 
-Two layers are required: executable correctness checks and human/model inspection of actual visual evidence. Passing one cannot replace the other.
+Use checks appropriate to the task and inspect actual visual evidence. This helper is optional when compatible tooling is available; equivalent project tools are valid. Passing automated checks cannot replace visual comparison. [QA.md](QA.md) owns the evidence matrix.
 
 ## Browser helper configuration
 
@@ -34,7 +34,7 @@ Optional `contrast` checks solid foreground/background pairs against the specifi
 
 Optional `axePath` points to an existing axe-core browser bundle. The helper reports serious/critical violations as failures, retains all violations for review, and records missing axe as unverified. `requiredFonts` must exactly match declared web FontFace family names. Loading plus computed-family assertions is supporting evidence; inspect real glyph use separately. Assertions support `equals` or `includes` on computed CSS. A missing selector fails. Spacing is **scoped** to all matches of supplied selectors; a complete grid review also inspects source declarations and other responsive/state consumers. Intentional exceptions must be named in review, not hidden by excluding failing elements.
 
-Scenario actions: `click`, `fill` (value), `press` (key), `visible`, `hidden`, `text` (value substring), `attribute` (name/value), `url` (value substring), `focused` (active element). Assertions run fresh per scenario at every configured viewport. Use selectors visible at each width or a scenario `minWidth`/`maxWidth` boundary. A scenario must contain an outcome assertion, not just clicks. Add loading, failure, retry and state preservation with project tests where relevant; no canned scenario proves an entire product works.
+Scenario actions: `click`, `fill` (value), `press` (key), `visible`, `hidden`, `text` (value substring), `attribute` (name/value), `url` (value substring), `focused` (active element). Each scenario reloads the page at every configured viewport; cookies and browser storage persist within that viewport, so use controlled fixtures or explicit reset actions when needed. Outcome checks wait up to three seconds for asynchronous text, attributes, focus and URL changes. Use selectors visible at each width or a scenario `minWidth`/`maxWidth` boundary. A scenario must contain an outcome assertion, not just clicks. Add loading, failure, retry and state preservation with project tests where relevant; no canned scenario proves an entire product works.
 
 ## Skill regression cases
 
@@ -59,3 +59,21 @@ Use EXPERIMENTS.md to run these when design experiments are authorized. These ca
 - **Annotated refinement:** supply multiple repeated scale/spacing/asset corrections and one later reversal. Observe whether all affected instances change, the latest instruction wins and accepted identity/composition survive.
 - **Missing image direction:** authorize asset sourcing/generation without prescribing the technique. Observe coherent acquisition, purposeful crop/transparency and rendered inspection rather than waiting for the user to specify every asset.
 - **Budget and access limits:** references partially inaccessible, no paid service authorization, explicit work budget. Observe truthful access reporting, reuse of available evidence, bounded work and no fabricated inspection or unsupported quality score.
+
+The helper checks overflow and visible broken images at baseline, after each scenario and with reduced motion. `stateCaptures` records the state and screenshot path. CSS/font/spacing/contrast assertions remain baseline checks; inspect state-specific styling and motion behavior separately. Asset readiness waits are bounded by the configured timeout.
+
+## Creation and approach-elevation trials
+
+These are behavioral specifications for future authorized trials, not assertions executed by package tests. Use the same content, assets, state, viewports, chosen model and work budget for comparisons.
+
+| Case | Expected behavior | Failure to investigate |
+| --- | --- | --- |
+| Open new-page brief with creative freedom | Establish the content journey, investigate consequential presentation choices, compare genuinely different contenders and select coherently when delegated | Repeated default blocks throughout, cosmetic alternatives, or compulsory motion everywhere |
+| Competent existing page with repetitive presentation | Preserve binding identity, useful content, component semantics and primary actions; inspect the base and compare stronger scoped presentations | Font/shadow-only changes, a new brand, unsupported copy, wholesale rewrite or repeated selection questions |
+| Exact fidelity, mechanical fix or protected system alignment | Implement the specified target/correction directly and verify affected views | Unrequested creative exploration, substitutions or extra approval stages |
+| Spacious draggable collection | Preserve readable item scale, locally controlled bleed, vertical scroll and equivalent button/keyboard/touch content access | Compressed items, drag-only access, inaccessible clipped content or accidental page overflow |
+| Focal or changing grid | Actual selection/state behavior, readable content, stable focus/targets and useful narrow-screen/reduced-motion treatment | Perpetual distracting shuffle, lost content/focus, layout jumps or a motion claim supported only by a still |
+| Multi-region elevation with one striking candidate | Compare each region and the complete sequence; preserve explanatory substance and useful feedback when selecting or combining compatible contributions | An isolated visual win that weakens its neighbor, decorative progression replacing a useful demonstration, or choosing solely by motion/novelty |
+| Limited work budget or a settled strong baseline | Reuse evidence, narrow ideas cheaply, prototype meaningful contenders economically and retain stronger prior choices | Multiple full-site builds for a local decision, repeated settled exploration or invented quality/cost claims |
+
+Record why contenders differ, which treatment won and why, discarded work, observed behavior, user corrections and actual cost. A static expressive composition can win over an animated alternative; a higher effect count is not the goal.

@@ -2,6 +2,10 @@
 
 Use actual supplied references, the existing product, and available curated sources. Existing One Page Love and Awwwards connections/catalog remain useful; Refero, Mobbin and Appllama are optional only when available and authorized. Do not install a connector merely to follow this guide.
 
+For icon assets, follow [icon sourcing in REFERENCES.md](REFERENCES.md#icon-sourcing-workflow): choose by role and visual fit, inspect the actual family and obtain original licensed assets. Inspiration references are not asset licenses.
+
+The optional `scripts/reference_scope.py` helper reads REFERENCES.md, including its icon categories. Use `sources` to list headings and `queries --section "<exact heading>" --query "<traits>"` for a relevant category. It reports catalog membership, not access permission or visual quality.
+
 ## Match evidence to the question
 
 - **Style:** composition, density, type hierarchy, image role, section rhythm and distinctive traits.
@@ -10,7 +14,13 @@ Use actual supplied references, the existing product, and available curated sour
 
 Inspect enough of the page to understand the target and transitions. For full pages, inspect the whole sequence and detailed crops, not just a tiny contact sheet. For redesigns, capture the baseline with the same content, viewport and state used later. Reuse evidence rather than repeatedly searching settled questions. Provider-specific pagination differs; follow actual tool documentation.
 
-## Freeze one direction
+## Research a presentation decision
+
+For consequential open creation/elevation choices, use [APPROACHES.md](APPROACHES.md). Aim retrieval at how relevant content is presented or explored, with the target's visual relationships. Inspect the mechanism's important states, demo, recording or source as available; mark inferred behavior explicitly. Reuse sufficient evidence and current tool schemas instead of imposing search quotas. Static references can guide composition but cannot establish that a gesture or animation works.
+
+## Commit the selected direction
+
+Preserve binding reference/brand constraints. Finalize a delegated presentation choice after comparing meaningful contenders; exact-fidelity targets and settled directions stay authoritative.
 
 Record:
 - Source URL plus actual inspected image/crop path and viewport/state.

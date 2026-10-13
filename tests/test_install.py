@@ -40,6 +40,70 @@ class InstallTests(unittest.TestCase):
             self.assertEqual((self.source / relative).read_bytes(), (self.dest / relative).read_bytes())
         self.assertIn(".agents/skills/design-kit/SKILL.md", (self.target / "AGENTS.md").read_text())
 
+    def seed_retired_file(self, edited=False):
+        installer.install(self.source, self.target)
+        retired = self.dest / installer.RETIRED[0]
+        original = b"previous managed icon catalog\n"
+        retired.write_bytes(original)
+        manifest = self.dest / installer.MANIFEST
+        data = json.loads(manifest.read_text())
+        data["files"][installer.RETIRED[0]] = installer.digest(original)
+        manifest.write_text(json.dumps(data))
+        if edited:
+            retired.write_bytes(b"user edited icon catalog\n")
+        return retired
+
+    def test_retirement_preview_is_read_only_and_update_is_idempotent(self):
+        retired = self.seed_retired_file()
+        before = {p: p.read_bytes() for p in self.target.rglob("*") if p.is_file()}
+        planned = installer.install(self.source, self.target, check=True)
+        self.assertIn((retired, None), planned)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.target.rglob("*") if p.is_file()})
+        installer.install(self.source, self.target)
+        self.assertFalse(retired.exists())
+        self.assertNotIn(installer.RETIRED[0], json.loads((self.dest / installer.MANIFEST).read_text())["files"])
+        self.assertEqual([], installer.install(self.source, self.target))
+
+    def test_edited_retired_file_blocks_all_mutations(self):
+        self.seed_retired_file(edited=True)
+        (self.source / "SKILL.md").write_text("incoming change")
+        before = {p: p.read_bytes() for p in self.target.rglob("*") if p.is_file()}
+        with self.assertRaisesRegex(ValueError, "refusing removal"):
+            installer.install(self.source, self.target)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.target.rglob("*") if p.is_file()})
+
+    def test_failed_update_restores_retired_file(self):
+        self.seed_retired_file()
+        before = {p: p.read_bytes() for p in self.target.rglob("*") if p.is_file()}
+        real_write = installer.atomic_write
+        def fail_manifest(path, payload):
+            if path.name == installer.MANIFEST:
+                raise OSError("simulated manifest failure")
+            real_write(path, payload)
+        with patch.object(installer, "atomic_write", side_effect=fail_manifest):
+            with self.assertRaises(OSError):
+                installer.install(self.source, self.target)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.target.rglob("*") if p.is_file()})
+
+    def test_runtime_migration_removes_all_unchanged_managed_legacy_resources(self):
+        for relative in installer.RETIRED:
+            path = self.source / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"legacy managed resource\n")
+        with patch.object(installer, "PACKAGE", installer.PACKAGE + installer.RETIRED):
+            installer.install(self.source, self.target)
+        local_note = self.dest / "local-note.txt"
+        local_note.write_bytes(b"preserve human notes\n")
+        planned = installer.install(self.source, self.target, check=True)
+        self.assertEqual({self.dest / p for p in installer.RETIRED},
+                         {path for path, payload in planned if payload is None})
+        self.assertTrue(all((self.dest / p).is_file() for p in installer.RETIRED))
+        installer.install(self.source, self.target)
+        self.assertTrue(all(not (self.dest / p).exists() for p in installer.RETIRED))
+        self.assertTrue(all((self.source / p).is_file() for p in installer.RETIRED))
+        self.assertEqual(b"preserve human notes\n", local_note.read_bytes())
+        self.assertEqual([], installer.install(self.source, self.target, check=True))
+
     def test_repeat_install_is_no_op(self):
         installer.install(self.source, self.target)
         self.assertEqual([], installer.install(self.source, self.target))
@@ -67,14 +131,14 @@ class InstallTests(unittest.TestCase):
         self.assertTrue(installer.install(self.source, scope="user", user_home=self.target, check=True))
         self.assertEqual([], list(self.target.iterdir()))
         installer.install(self.source, scope="user", user_home=self.target)
-        (self.source / "PROMPT.md").write_text("Improved faithful prompt expansion\n")
+        (self.source / "TASTE.md").write_text("Improved guidance\n")
         installer.install(self.source, scope="user", user_home=self.target)
-        self.assertEqual("Improved faithful prompt expansion\n", (self.dest / "PROMPT.md").read_text())
-        (self.dest / "PROMPT.md").write_text("Human customization\n")
-        (self.source / "PROMPT.md").write_text("Another update\n")
+        self.assertEqual("Improved guidance\n", (self.dest / "TASTE.md").read_text())
+        (self.dest / "TASTE.md").write_text("Human customization\n")
+        (self.source / "TASTE.md").write_text("Another update\n")
         with self.assertRaisesRegex(ValueError, "refusing overwrite"):
             installer.install(self.source, scope="user", user_home=self.target)
-        self.assertEqual("Human customization\n", (self.dest / "PROMPT.md").read_text())
+        self.assertEqual("Human customization\n", (self.dest / "TASTE.md").read_text())
 
     def test_user_scope_rejects_ambiguous_target_and_project_only_flags(self):
         for arguments in ({"scope": "user", "target": self.target},
@@ -175,7 +239,12 @@ class InstallTests(unittest.TestCase):
         self.assertEqual([], installer.install(self.source, self.target))
 
     def test_update_from_previous_bundle_adds_new_resources(self):
-        added = {"IMAGE_WORKFLOW.md", "PHASED_REFINEMENT.md", "COMPONENT_LIBRARY.md", "FOUNDATION.md", "REFERENCE_ROUTER.md", "EXECUTION.md", "SOFTWARE.md", "DESIGN_DIRECTION.md", "PRODUCT_DELIVERY.md", "docs/QUALITY_EVIDENCE.md", "docs/WORKFLOW_RESEARCH.md", "scripts/reference_scope.py", "tests/test_reference_scope.py", "ONBOARDING.md", "PENPOT.md", "HOSTS.md", "PROVIDERS.md", "PROMPT.md", "scripts/setup_mcp.py", "tests/test_setup_mcp.py", "docs/GENERAL_GUIDE.txt", "docs/01_design_from_scratch.txt", "docs/02_improve_existing_design.txt", "docs/03_frontend_engineering.txt"}
+        added = {
+            "APPROACHES.md", "IMAGE_WORKFLOW.md", "COMPONENT_LIBRARY.md", "FOUNDATION.md",
+            "REFERENCE_ROUTER.md", "SOFTWARE.md", "PRODUCT_DELIVERY.md",
+            "scripts/reference_scope.py", "tests/test_reference_scope.py", "PENPOT.md",
+            "HOSTS.md", "PROVIDERS.md", "scripts/setup_mcp.py", "tests/test_setup_mcp.py",
+        }
         old_package = tuple(path for path in installer.PACKAGE if path not in added)
         with patch.object(installer, "PACKAGE", old_package):
             installer.install(self.source, self.target)
@@ -529,7 +598,6 @@ class SkillContractTests(unittest.TestCase):
     def test_reference_library_is_packaged_not_replaced(self):
         self.assertIn("REFERENCES.md", installer.PACKAGE)
         self.assertIn("[REFERENCES.md](REFERENCES.md)", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
-        self.assertIn("[SKILL.md](SKILL.md)", (ROOT / "WORKFLOW.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

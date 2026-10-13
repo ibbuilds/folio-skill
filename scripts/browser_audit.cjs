@@ -15,38 +15,66 @@ function validate(c) {
   }
   if(c.spacing && (!(c.spacing.base > 0) || !c.spacing.selectors?.length)) throw Error('Spacing needs base and selectors');
 }
+async function waitForOutcome(check, message, timeout=3000) {
+  const deadline=Date.now()+timeout;
+  do {
+    if(await check()) return;
+    await new Promise(resolve=>setTimeout(resolve,50));
+  } while(Date.now()<deadline);
+  throw Error(message);
+}
 async function run(c) {
   validate(c);
   const {chromium} = require(c.playwrightModule || process.env.DESIGN_KIT_PLAYWRIGHT || 'playwright');
   const out = path.resolve(c.outDir); await fs.mkdir(out,{recursive:true});
   const browser = await chromium.launch({headless:true,channel:c.channel || process.env.DESIGN_KIT_BROWSER_CHANNEL || undefined});
-  const report = {url:c.url,generatedAt:new Date().toISOString(),status:'unverified',findings:[],captures:[],coverage:{viewports:c.viewports || [1440,1024,768,390,320],assertions:c.assertions || [],spacing:c.spacing || null,contrast:c.contrast || [],scenarios:(c.scenarios || []).map(s=>s.name)},unverified:['visual/reference fidelity','full accessibility including keyboard and screen reader','source-wide spacing/token compliance','actual glyph fallback','performance budgets and live backend persistence']};
+  const report = {url:c.url,generatedAt:new Date().toISOString(),status:'unverified',findings:[],captures:[],stateCaptures:[],coverage:{viewports:c.viewports || [1440,1024,768,390,320],assertions:c.assertions || [],spacing:c.spacing || null,contrast:c.contrast || [],scenarios:(c.scenarios || []).map(s=>s.name)},unverified:['visual/reference fidelity','full accessibility including keyboard and screen reader','source-wide spacing/token compliance','actual glyph fallback','performance budgets and live backend persistence']};
   if(!c.axePath) report.unverified.push('automated axe accessibility audit (axePath absent)');
   if(!c.requiredFonts?.length) report.unverified.push('exact custom font loading (not configured)');
   if(!c.scenarios?.length) report.unverified.push('interaction outcomes (not configured)');
   if(!c.assertions?.length) report.unverified.push('brand CSS assertions (not configured)');
   const fail=(kind,width,detail)=>report.findings.push({kind,width,detail});
+  async function settleAssets(page) {
+    await page.evaluate(async timeout=>{
+      let timer;
+      try {
+        await Promise.race([
+          Promise.all([document.fonts.ready,...Array.from(document.images).map(i=>i.decode().catch(()=>{}))]),
+          new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Asset readiness timed out')),timeout);})
+        ]);
+      } finally {clearTimeout(timer);}
+    },c.timeout || 30000);
+  }
+  async function inspectLayout(page,width,state) {
+    const issues=await page.evaluate(()=>{
+      const issues=[];
+      const visible=e=>!!(e.getClientRects().length && getComputedStyle(e).visibility!=='hidden' && getComputedStyle(e).display!=='none');
+      if(document.documentElement.scrollWidth>innerWidth+1)issues.push({kind:'overflow',detail:{scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth}});
+      for(const i of document.images)if(visible(i)&&(!i.complete || i.naturalWidth===0))issues.push({kind:'image',detail:i.currentSrc || i.src});
+      return issues;
+    });
+    for(const i of issues)fail(i.kind,width,{state,evidence:i.detail});
+  }
   async function prepare(page,width) {
     const response=await page.goto(c.url,{waitUntil:'load',timeout:c.timeout || 30000});
     if(response && response.status()>=400) throw Error('Preview HTTP '+response.status());
-    await page.evaluate(async()=>{await document.fonts.ready;});
     // Traverse lazy content with a bounded scroll; reset to the top before capture.
     await page.evaluate(async()=>{for(let y=0;y<Math.min(document.documentElement.scrollHeight,24000);y+=800){window.scrollTo(0,y);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}window.scrollTo(0,0);});
-    await page.evaluate(async()=>{await Promise.all(Array.from(document.images).map(i=>i.decode().catch(()=>{})));});
+    await settleAssets(page);
   }
   try {
     for(const width of report.coverage.viewports) {
       const ctx=await browser.newContext({viewport:{width,height:c.height || 1000},deviceScaleFactor:1});
       const page=await ctx.newPage();
+      page.setDefaultTimeout(3000);
       page.on('pageerror',e=>fail('runtime',width,e.message));
       page.on('console',m=>{if(m.type()==='error')fail('console',width,m.text());});
       page.on('requestfailed',r=>fail('request',width,{url:r.url(),error:r.failure()?.errorText}));
       try {
         await prepare(page,width);
+        await inspectLayout(page,width,'baseline');
         const evidence=await page.evaluate((cfg)=>{
           const issues=[];const visible=e=>!!(e.getClientRects().length && getComputedStyle(e).visibility!=='hidden' && getComputedStyle(e).display!=='none');
-          if(document.documentElement.scrollWidth>innerWidth+1)issues.push({kind:'overflow',detail:{scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth}});
-          for(const i of document.images)if(visible(i)&&(!i.complete || i.naturalWidth===0))issues.push({kind:'image',detail:i.currentSrc || i.src});
           for(const a of cfg.assertions || []) {
             const es=Array.from(document.querySelectorAll(a.selector));
             if(!es.length)issues.push({kind:'css',detail:'Missing selector '+a.selector});
@@ -74,15 +102,22 @@ async function run(c) {
             if(step.action==='press')await loc.press(step.key,{timeout:3000});
             if(step.action==='visible')await loc.waitFor({state:'visible',timeout:3000});
             if(step.action==='hidden')await loc.waitFor({state:'hidden',timeout:3000});
-            if(step.action==='text' && !(await loc.innerText()).includes(step.value))throw Error('Text assertion failed: '+step.selector);
-            if(step.action==='attribute' && await loc.getAttribute(step.name)!==step.value)throw Error('Attribute assertion failed: '+step.selector);
-            if(step.action==='focused' && !await loc.evaluate(e=>e===document.activeElement))throw Error('Focus assertion failed: '+step.selector);
-            if(step.action==='url' && !page.url().includes(step.value))throw Error('URL assertion failed');
+            if(step.action==='text')await waitForOutcome(async()=>(await loc.innerText()).includes(step.value),'Text assertion failed: '+step.selector);
+            if(step.action==='attribute')await waitForOutcome(async()=>await loc.getAttribute(step.name)===step.value,'Attribute assertion failed: '+step.selector);
+            if(step.action==='focused')await waitForOutcome(()=>loc.evaluate(e=>e===document.activeElement),'Focus assertion failed: '+step.selector);
+            if(step.action==='url')await waitForOutcome(async()=>page.url().includes(step.value),'URL assertion failed');
           }} catch(e){fail('interaction',width,{scenario:s.name,error:e.message});}
-          await page.screenshot({path:path.join(out,`state-${width}-${index}.png`),fullPage:true});
+          await settleAssets(page);
+          await inspectLayout(page,width,s.name);
+          const statePath=path.join(out,`state-${width}-${index}.png`);
+          await page.screenshot({path:statePath,fullPage:true});
+          report.stateCaptures.push({width,state:s.name,path:statePath});
         }
         await page.emulateMedia({reducedMotion:'reduce'});await prepare(page,width);
-        await page.screenshot({path:path.join(out,`reduced-motion-${width}.png`),fullPage:true});
+        await inspectLayout(page,width,'reduced-motion');
+        const motionPath=path.join(out,`reduced-motion-${width}.png`);
+        await page.screenshot({path:motionPath,fullPage:true});
+        report.stateCaptures.push({width,state:'reduced-motion',path:motionPath});
       } catch(e){fail('audit-error',width,e.message);}
       finally{await ctx.close();}
     }

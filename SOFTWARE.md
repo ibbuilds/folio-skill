@@ -6,7 +6,7 @@ Implement the requested composition directly. Build a complete vertical slice ea
 
 Use semantic HTML, accessible names, visible keyboard focus and correct link/button behavior. Menus, FAQ, dialogs and forms must function. Exercise open/close, Escape, focus restoration, input validation and error recovery where present. Existing APIs may be consumed within scope; do not create a backend without authorization. A frontend-only form must not pretend it sent anything.
 
-Use stable responsive layout rather than screenshot-specific absolute positioning. Maintain the chosen composition's reading order and media role on mobile, not merely stack arbitrary desktop columns. Account for long copy, zoom/reflow and real font loading. Implement motion only for a concrete purpose, inspect it running, and respect prefers-reduced-motion.
+Use stable responsive layout rather than screenshot-specific absolute positioning. Deliberate edge bleed or wide exploration tracks belong to local containers with reachable content and working controls; do not hide accidental page overflow with a global clip. Maintain the chosen composition's reading order and media role on mobile, not merely stack arbitrary desktop columns. Account for long copy, zoom/reflow and real font loading. Implement motion only for a concrete purpose, inspect it running, and respect prefers-reduced-motion.
 
 Run appropriate build/type/lint and browser checks from [QA.md](QA.md). Add tests for meaningful behavior/risk, not assertions that merely restate class names. Prefer existing tooling; [scripts/browser_audit.cjs](scripts/browser_audit.cjs) can supply a baseline audit where Playwright is available. It is not a complete accessibility or visual evaluator.
 

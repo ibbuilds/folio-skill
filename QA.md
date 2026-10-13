@@ -13,7 +13,8 @@ Run these checks for the actual requested scope. Small changes reuse existing ev
 | Behavior | Exercise primary CTA, nav, menus, FAQ/form/dialog states that exist; success/failure/recovery where relevant | Fix dead/misleading controls; disclose missing backend |
 | Accessibility | Automated axe or equivalent when available; keyboard/focus, accessible names, contrast, 200% zoom/reflow and reduced-motion checks | Repair in scope; disclose untested coverage |
 | Performance | Inspect media/font loading and layout shifts; measure suspected slowness against project budgets | Optimize measured causes; no invented Lighthouse/CWV scores |
-| Visual fidelity | Actual implementation vs locked references/baseline at comparable scale | Correct material drift; do not count automated pass as aesthetic pass |
+| Visual fidelity | Actual implementation vs the settled target at comparable scale; for authorized elevation compare the selected stronger approach with the baseline while preserving binding constraints | Correct material drift; a deliberate scoped recomposition can improve the baseline, and automation does not certify taste |
+| Consequential open presentation choice | When comparison can resolve the decision: materially different contenders, comparable content/state, selection rationale and actual behavior where it defines the idea. Settled specified approaches bypass exploration. | Revisit cosmetic alternatives or unsupported mechanisms; retain the baseline if contenders lose |
 
 Default capture widths for a new responsive website: 1440, 1024, 768, 390 and 320 CSS px unless the supported range differs. Check just below/above affected breakpoints. Wait for fonts and required images, scroll to load lazy media, then capture; record failed loads. A tiny full-page thumbnail cannot verify copy or optical detail: inspect readable crops at 100%.
 

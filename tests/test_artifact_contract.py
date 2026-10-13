@@ -13,6 +13,8 @@ spec.loader.exec_module(installer)
 class PackageContractTests(unittest.TestCase):
     def test_packaged_paths_are_unique_safe_and_present(self):
         self.assertEqual(len(installer.PACKAGE), len(set(installer.PACKAGE)))
+        self.assertEqual(len(installer.RETIRED), len(set(installer.RETIRED)))
+        self.assertFalse(set(installer.PACKAGE) & set(installer.RETIRED))
         for name in installer.PACKAGE:
             with self.subTest(name=name):
                 self.assertFalse(Path(name).is_absolute())
@@ -33,6 +35,21 @@ class PackageContractTests(unittest.TestCase):
                     continue
                 with self.subTest(source=name, target=target):
                     self.assertIn((ROOT / name).parent.joinpath(target).resolve(), packaged)
+
+    def test_local_heading_fragments_resolve(self):
+        for name in installer.PACKAGE:
+            if not name.endswith(".md"):
+                continue
+            document = ROOT / name
+            for href in re.findall(r"\[[^\]]*\]\(([^)]+)\)", document.read_text(encoding="utf-8")):
+                if ":" in href or "#" not in href:
+                    continue
+                target, fragment = href.split("#", 1)
+                source = document.parent / target if target else document
+                headings = re.findall(r"^#{1,6} (.+)$", source.read_text(encoding="utf-8"), re.M)
+                anchors = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in headings}
+                with self.subTest(document=name, href=href):
+                    self.assertIn(fragment, anchors)
 
     def test_skill_and_agent_metadata_are_readable(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")

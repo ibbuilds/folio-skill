@@ -1,10 +1,10 @@
 # Visual system craft
 
-Read before developing or changing visual foundations, components or UI, and for a review of those concerns. Apply only the affected sections. [SKILL.md](SKILL.md) owns the procedure; [ONBOARDING.md](ONBOARDING.md) owns human checkpoints. This resource defines what to inspect and demonstrate inside their batches.
+Read before developing or changing visual foundations, components or UI, and for a review of those concerns. Apply only the affected sections. [SKILL.md](SKILL.md) owns the procedure and user checkpoints. This resource defines what to inspect and demonstrate within that scope.
 
 ## Make the requested quality observable
 
-Set the review lens from the user's complaint and accepted direction. In a UI-craft task, investigate type, colors, spacing, control families, assets and material treatment first; retain adequate behavior and accepted composition. Investigate navigation/content/flow when relevant evidence puts them in scope. A system-level cause can be a shared padding rule or missing color role, without any page-layout change.
+Set the review lens from the user's complaint and accepted direction. For craft repair or protected system alignment, investigate type, colors, spacing, control families, assets and material treatment first; retain adequate behavior and accepted composition. For authorized presentation elevation, assess composition and interaction opportunities through [APPROACHES.md](APPROACHES.md) first, then use this resource to verify their execution. Investigate navigation/content/flow when relevant evidence puts them in scope. A system-level cause can be a shared padding rule or missing color role, without any page-layout change.
 
 Keep a compact visual contract in the target's existing record or working notes: `affected role/family -> expected relationship or explicit requirement -> source/rationale -> canonical owner -> actual view/measurement -> unresolved mismatch`. Reuse the accepted reference map and source paths. Separate mandatory requirements, protected source treatments and proposed aesthetic choices. Capture numerical rules and explicit exclusions accurately; a vague vibe summary must not replace them. Preserve scoped approvals and distinguish accepted originals from unreviewed additions.
 
@@ -58,7 +58,7 @@ Use existing component APIs and state mechanisms. For each affected family, exer
 
 ## Icons, marks, assets and finish
 
-Inventory relevant existing icon assets and their intended roles. Prefer that library's appropriate glyphs; keep stroke, weight, sizing and alignment coherent. Inspect the effective SVG/viewBox bounds and appearance at actual control sizes. Do not extrapolate one control's icon/text ratio to every family: compare roles, density and optical bounds, retaining purposeful source differences. Access to a broad icon set is not a requirement to display every icon.
+Follow [icon sourcing in REFERENCES.md](REFERENCES.md#icon-sourcing-workflow) whenever icons are needed. Inventory existing assets and protected icon choices; otherwise select through the curated catalog. Keep stroke, weight, sizing and alignment coherent within the chosen family. Inspect the effective SVG/viewBox bounds and appearance at actual control sizes. Do not extrapolate one control's icon/text ratio to every family: compare roles, density and optical bounds, retaining purposeful source differences. Access to a broad icon set is not a requirement to display every icon.
 
 Distinguish a base symbol, wordmark/lockup and approved contextual rendering. Compare the source asset and accepted in-product treatment before proposing changes. Preserve valued enhancements and identity relationships; possession of a raw asset does not establish the final appearance. New artwork or changes to the base mark require the actual scope/authorization. Check clipping, resolution, cropping, transparency, theme/background fit and consistency across needed uses.
 

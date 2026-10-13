@@ -14,3 +14,42 @@ test('browser detects seeded defects and passes healthy page',{timeout:120000},a
 });
 
 test('reject empty viewport coverage rather than reporting a vacuous pass',()=>{for(const viewports of [[],{},null])assert.throws(()=>validate({url:'http://localhost',outDir:'qa',viewports}),/viewport/);});
+
+
+test('delayed text, attribute, focus and URL outcomes settle before evaluation',{timeout:30000},async()=>{
+ const html=`<!doctype html><html lang="en"><title>Async fixture</title><body>
+ <button id="start" onclick="setTimeout(()=>document.querySelector('#result').textContent='Ready',300);setTimeout(()=>document.querySelector('#result').setAttribute('data-state','done'),600);setTimeout(()=>document.querySelector('#target').focus(),900);setTimeout(()=>history.pushState({},'', '#complete'),1200)">Start</button>
+ <p id="result">Waiting</p><button id="target">Target</button></body></html>`;
+ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html');res.end(html);});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const outDir=await fs.mkdtemp(path.join(os.tmpdir(),'design-kit-async-'));
+ try {
+  const result=await run({url:`http://127.0.0.1:${server.address().port}`,outDir,viewports:[390],scenarios:[{name:'async outcomes',steps:[
+   {action:'click',selector:'#start'},{action:'text',selector:'#result',value:'Ready'},
+   {action:'attribute',selector:'#result',name:'data-state',value:'done'},
+   {action:'focused',selector:'#target'},{action:'url',value:'#complete'}
+  ]}]});
+  assert.equal(result.status,'pass-scoped-checks',JSON.stringify(result.findings));
+ }finally{await new Promise(r=>server.close(r));}
+});
+
+
+test('checks layout and assets after interaction and in reduced motion',{timeout:30000},async()=>{
+ const html=`<!doctype html><html lang="en"><title>State fixture</title><style>
+ body{margin:0}img{width:32px;height:32px}@media(prefers-reduced-motion:reduce){.motion{width:1600px}}
+ </style><body><button id="open" onclick="document.querySelector('#panel').hidden=false">Open</button>
+ <div class="motion">Motion</div><div id="panel" hidden style="width:1600px"><img src="/missing.png" alt="Broken state image"></div></body></html>`;
+ const server=http.createServer((req,res)=>{if(req.url==='/missing.png'){res.writeHead(404);res.end();return;}res.setHeader('Content-Type','text/html');res.end(html);});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const outDir=await fs.mkdtemp(path.join(os.tmpdir(),'design-kit-states-'));
+ try {
+  const result=await run({url:`http://127.0.0.1:${server.address().port}`,outDir,viewports:[390],scenarios:[{name:'open panel',steps:[{action:'click',selector:'#open'},{action:'visible',selector:'#panel'}]}]});
+  assert.equal(result.findings.some(f=>f.kind==='overflow' && f.detail.state==='baseline'),false);
+  assert.ok(result.findings.some(f=>f.kind==='overflow' && f.detail.state==='open panel'));
+  assert.ok(result.findings.some(f=>f.kind==='image' && f.detail.state==='open panel'));
+  assert.ok(result.findings.some(f=>f.kind==='overflow' && f.detail.state==='reduced-motion'));
+  assert.equal(result.status,'fail');
+  assert.deepEqual(result.stateCaptures.map(c=>c.state),['open panel','reduced-motion']);
+  for(const capture of result.stateCaptures)await fs.access(capture.path);
+ }finally{await new Promise(r=>server.close(r));}
+});

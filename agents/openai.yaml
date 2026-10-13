@@ -1,7 +1,7 @@
 interface:
   display_name: "Design Kit"
-  short_description: "Reference-grounded code with browser and visual QA"
-  default_prompt: "Use $design-kit to implement the requested UI in working code, preserve exact branding, study references, and verify the live result with browser and visual evaluations."
+  short_description: "Create and elevate UI with references and real previews"
+  default_prompt: "Use $design-kit to create or elevate the requested UI, preserve binding identity, explore consequential open presentation choices, and verify the real result."
 policy:
   allow_implicit_invocation: true
 # Preserve existing visual-reference MCP connections; invocation is conditional.

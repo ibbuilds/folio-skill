@@ -1,6 +1,6 @@
 # Optional media assets only
 
-The normal Design Kit deliverable is working frontend code. Never generate a whole UI screenshot and call it an implementation. Use image generation only for a needed photo, illustration or texture that existing assets/code-native geometry cannot provide.
+The normal Design Kit deliverable is working frontend code. Never generate a whole UI screenshot and call it an implementation. Choose sourced or generated photography, illustrations and textures according to the art direction; generation is optional, not a last-resort requirement. UI icons follow the [sourcing rules](REFERENCES.md#icon-sourcing-workflow); use actual library assets instead of drawing or generating replacements.
 
 Inspect source references, define image role/aspect/crop, preserve brand and licensing constraints, generate with the available image tool, inspect the result, and save the asset locally. Do not bake headlines, controls or logos into it. Render text and interaction in code. Give media stable dimensions, responsive sources and meaningful alt text (or empty alt for decoration). Verify composition and quality in the live layout.
 

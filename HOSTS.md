@@ -1,6 +1,6 @@
 # Supported platforms and interfaces
 
-The primary experience is **inside the agent interface**: questions, reference previews, system specimen, corrections, implementation and QA. Helper scripts are actions the agent can perform, not a terminal workflow the designer must follow. Support is limited to OpenAI, Anthropic and Google; the same design contract runs through their native adapters.
+The primary experience is **inside the agent interface**: context, reference previews, requested implementation, corrections and QA. Helper scripts are actions the agent can perform, not a terminal workflow the designer must follow. Support is limited to OpenAI, Anthropic and Google; the same design contract runs through their native adapters.
 
 | Platform | Primary graphical surface | Native skill / project instructions | Additional surface |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Open the actual project in the chosen local graphical surface. Once the skill is
 
 An initial setup request can be given in the interface:
 
-> Install Design Kit from this checkout into the project we are working on, using this interface's adapter. Preserve existing instructions and work. Configure Awwwards and One Page Love if missing, show any concrete conflicts, and verify actual tool access. Then start Design Kit's supervised UI-to-frontend workflow.
+> Install Design Kit from this checkout into the project we are working on, using this interface's adapter. Preserve existing instructions and work. Configure Awwwards and One Page Love if missing, show any concrete conflicts, and verify actual tool access. Then build the requested interface using Design Kit's current workflow and my explicit review checkpoints.
 
 For global installation, replace the destination with "globally for my user", and explicitly choose whether MCP configuration should also be global. This does not move project records into the shared skill. If the scope is unresolved, ask one user/project choice before writing; reuse an already explicit choice.
 

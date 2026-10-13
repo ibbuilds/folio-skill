@@ -17,6 +17,16 @@ class ReferenceScopeTests(unittest.TestCase):
         self.records = scope.read_catalog()
         self.eligible, self.excluded = scope.select(self.records)
 
+    def test_icon_categories_are_searchable_without_expanding_scope(self):
+        status, output, errors = self.run_cli(
+            "queries", "--section", "Icons — broad UI families", "--query", "duotone")
+        self.assertEqual(0, status, errors)
+        queries = json.loads(output)["queries"]
+        self.assertTrue(any(q["source_host"] == "reicon.dev" for q in queries))
+        self.assertFalse(any(q["source_host"] == "onepagelove.com" for q in queries))
+        self.assertFalse(any(q["source_host"] == "oreoui.com" for q in queries))
+        self.assertTrue(scope.check("https://reicon.dev/icons", self.eligible)["allowed"])
+
     def test_real_catalog_permalinks_and_www_are_admitted(self):
         self.assertTrue(scope.check("https://www.onepagelove.com/a-specific-entry", self.eligible)["allowed"])
         self.assertTrue(scope.check("https://onepagelove.com/a-specific-entry", self.eligible)["allowed"])
